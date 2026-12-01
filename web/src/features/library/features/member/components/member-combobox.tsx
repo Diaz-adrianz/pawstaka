@@ -24,7 +24,7 @@ function MemberCombobox({
         return res.data.data.items;
       }}
       getItemKey={(member) => member.id}
-      getItemLabel={(member) => `${member.code} — ${member.name}`}
+      getItemLabel={(member) => `${member.code} - ${member.name}`}
       {...props}
     />
   );

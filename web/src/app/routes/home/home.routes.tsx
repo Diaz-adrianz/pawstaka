@@ -1,6 +1,7 @@
 import type { RouteObject } from 'react-router-dom';
 import ProfilePage from './profile/profile.page';
 import ProfileLayout from './profile/profile.layout';
+import ProfileMemberPage from './profile/profile-member.page';
 import ProfileAccountsPage from './profile/profile-accounts.page';
 import ProfileSessionsPage from './profile/profile-sessions.page';
 import SettingsLayout from './settings/settings.layout';
@@ -28,6 +29,10 @@ const homeRoutes: RouteObject[] = [
       {
         path: '',
         element: <ProfilePage />,
+      },
+      {
+        path: 'member',
+        element: <ProfileMemberPage />,
       },
       {
         path: 'accounts',

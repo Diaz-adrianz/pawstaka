@@ -502,7 +502,14 @@ export const PermissionsData: {
       {
         description: 'Read member',
         permission: 'member:read',
-        roles: [{ name: RolesData.SUPERADMIN }, { name: RolesData.OFFICER }],
+        roles: [
+          { name: RolesData.SUPERADMIN },
+          { name: RolesData.OFFICER },
+          {
+            name: RolesData.MEMBER,
+            condition: { userId: { eq: '{{actor.id}}' } },
+          },
+        ],
       },
       {
         description: 'Update member',
