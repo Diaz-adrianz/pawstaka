@@ -24,6 +24,8 @@ import {
 } from '../identity/classes/exceptions/user.exception';
 import { CacheService } from '../../infra/cache/cache.service';
 import { UserStatus } from '../identity/enums/user-status.enum';
+import { SignUpDto } from './dto/sign-up.dto';
+import { RolesData } from '../../database/default/data/access-control/roles.data';
 
 type UserCache = {
   id: string;
@@ -97,6 +99,31 @@ export class AuthService {
       user,
       tokens: { access: accessToken, refresh: refreshToken },
     };
+  }
+
+  // ================================================================
+  // Sign up
+  // ----------------------------------------------------------------
+  async signUp(dto: SignUpDto) {
+    // Public registration always creates an active "Member" account.
+    // Roles/status are never taken from the request.
+    const user = await this.userService.create({
+      username: dto.username,
+      email: dto.email,
+      password: dto.password,
+      roles: [{ name: RolesData.MEMBER }],
+      status: UserStatus.ACTIVE,
+    });
+
+    this.event.emitAuditActivityLog({
+      module: 'auth',
+      action: 'signUp',
+      actor: { type: 'user', id: user.id, name: user.username },
+      resourceId: user.id,
+      resourceType: 'User',
+    });
+
+    return user;
   }
 
   // ================================================================
