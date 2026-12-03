@@ -183,47 +183,47 @@
   @apply font-heading text-4xl leading-tight font-extrabold tracking-tight md:text-5xl;
 }
 
-/*  primary page title / <h1> */
+/* primary page title / <h1> */
 @utility typo-heading-xl {
   @apply font-heading text-4xl leading-tight font-bold tracking-tight;
 }
 
-/*  major section title / <h2> */
+/* major section title / <h2> */
 @utility typo-heading-lg {
   @apply font-heading text-3xl leading-tight font-bold tracking-tight;
 }
 
-/*  subsection title / <h3> */
+/* subsection title / <h3> */
 @utility typo-heading-md {
   @apply font-heading text-2xl leading-snug font-semibold;
 }
 
-/*  card or panel title / <h4> */
+/* card or panel title / <h4> */
 @utility typo-heading-sm {
   @apply font-heading text-xl leading-snug font-semibold;
 }
 
-/*  grouped item title / <h5> */
+/* grouped item title / <h5> */
 @utility typo-heading-xs {
   @apply font-heading text-lg leading-snug font-medium;
 }
 
-/*  tight label-level heading / <h6> */
+/* tight label-level heading / <h6> */
 @utility typo-heading-2xs {
   @apply font-heading text-base leading-snug font-medium;
 }
 
-/*  intro or featured paragraph / <p> */
+/* intro or featured paragraph / <p> */
 @utility typo-body-lg {
   @apply font-sans text-lg leading-relaxed font-normal;
 }
 
-/*  default reading text / <p> */
+/* default reading text / <p> */
 @utility typo-body-md {
   @apply font-sans text-base leading-relaxed font-normal;
 }
 
-/*  secondary or supporting text / <p> <span> */
+/* secondary or supporting text / <p> <span> */
 @utility typo-body-sm {
   @apply font-sans text-sm leading-relaxed font-normal;
 }
@@ -238,7 +238,7 @@
   @apply font-sans text-xs font-semibold tracking-widest uppercase;
 }
 
-/*  form labels, input descriptors / <label> */
+/* form labels, input descriptors / <label> */
 @utility typo-label {
   @apply font-sans text-sm leading-none font-medium;
 }
