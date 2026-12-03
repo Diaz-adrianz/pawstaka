@@ -4,8 +4,19 @@ import {
 } from '@/components/shared/async-combobox';
 import { MemberApi } from '../api/member.api';
 import type { Member } from '../types/member.type';
+import type { ApiParams } from '@/lib/axios/api.type';
 
 type MemberComboboxItem = Pick<Member, 'id' | 'code' | 'name'>;
+
+const load = async (s: string, params?: ApiParams) => {
+  const res = await MemberApi.findMany({
+    ...params,
+    ...(s && { search: `name:${s};code:${s}` }),
+    order: 'name:asc',
+    limit: 10,
+  });
+  return res.data.data.items;
+};
 
 function MemberCombobox({
   ...props
@@ -16,16 +27,9 @@ function MemberCombobox({
   return (
     <AsyncComboboxSingle<MemberComboboxItem>
       queryKey={['library', 'member', 'options']}
-      loadItems={async (s) => {
-        const res = await MemberApi.findMany({
-          ...(s && { search: `name:${s}` }),
-          eq: 'active:true',
-          limit: 10,
-        });
-        return res.data.data.items;
-      }}
+      loadItems={load}
       getItemKey={(member) => member.id}
-      getItemLabel={(member) => `${member.code} — ${member.name}`}
+      getItemLabel={(member) => member.name}
       {...props}
     />
   );

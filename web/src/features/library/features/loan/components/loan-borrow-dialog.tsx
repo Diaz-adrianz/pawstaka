@@ -22,6 +22,7 @@ import { MemberCombobox } from '../../member/components/member-combobox';
 import { useBorrowLoan } from '../api/loan.mutation';
 import { loanSchema, type LoanValues } from '../schemas/loan.schema';
 import { formatDate } from '@/utils/date';
+import { useState } from 'react';
 
 type LoanBorrowDialogProps = {
   open: boolean;
@@ -30,6 +31,8 @@ type LoanBorrowDialogProps = {
 };
 
 function LoanBorrowDialog({ open, onOpenChange, hide }: LoanBorrowDialogProps) {
+  const [container, setContainer] = useState<HTMLElement | null>(null);
+
   const form = useForm<LoanValues>({
     resolver: yupResolver(loanSchema),
     mode: 'onChange',
@@ -61,7 +64,7 @@ function LoanBorrowDialog({ open, onOpenChange, hide }: LoanBorrowDialogProps) {
         onOpenChange(next);
       }}
     >
-      <DialogContent>
+      <DialogContent ref={setContainer}>
         <DialogHeader>
           <DialogTitle>Borrow Book</DialogTitle>
         </DialogHeader>
@@ -79,6 +82,8 @@ function LoanBorrowDialog({ open, onOpenChange, hide }: LoanBorrowDialogProps) {
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor={field.name}>Member</FieldLabel>
                   <MemberCombobox
+                    params={{ eq: `active:true` }}
+                    container={container}
                     id={field.name}
                     name={field.name}
                     placeholder="Select member"
@@ -100,6 +105,8 @@ function LoanBorrowDialog({ open, onOpenChange, hide }: LoanBorrowDialogProps) {
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor={field.name}>Book</FieldLabel>
                   <BookCombobox
+                    params={{ gt: `stockAvailable:0` }}
+                    container={container}
                     id={field.name}
                     name={field.name}
                     placeholder="Select book"
