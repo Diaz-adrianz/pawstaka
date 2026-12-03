@@ -1,9 +1,13 @@
-name: starters
+name: pawstaka
 
 services:
   postgres:
     image: postgres:18
     restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
     volumes:
       - postgres-data:/var/lib/postgresql
     healthcheck:
@@ -12,17 +16,17 @@ services:
       timeout: 5s
       retries: 5
     ports:
-      - '127.0.0.1:5500:5432'
+      - '127.0.0.1:5503:5432'
 
   server:
     build:
-      context: ./apps/server
+      context: ./server
       dockerfile: Dockerfile
     env_file:
-      - ./apps/server/.env
+      - ./server/.env
     volumes:
-      - ./apps/server/logs:/usr/src/app/logs
-      - ./apps/server/secrets:/usr/src/app/secrets:ro
+      - ./server/logs:/usr/src/app/logs
+      - ./server/secrets:/usr/src/app/secrets:ro
     depends_on:
       postgres:
         condition: service_healthy
@@ -34,7 +38,7 @@ services:
 
   web:
     build:
-      context: ./apps/web
+      context: ./web
       dockerfile: Dockerfile
     restart: unless-stopped
     ports:
