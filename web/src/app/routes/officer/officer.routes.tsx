@@ -19,6 +19,7 @@ const officerRoutes: RouteObject[] = [
       { path: 'stock', element: <StockPage /> },
       { path: 'members', element: <MembersPage /> },
       { path: 'loans', element: <LoansPage /> },
+      { path: 'reports', element: <OfficerPage /> },
     ],
   },
 ];

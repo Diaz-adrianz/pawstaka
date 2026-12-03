@@ -25,16 +25,18 @@ import { useAbility } from '@casl/react';
 import {
   RiArchiveFill,
   RiArchiveLine,
+  RiBarChart2Fill,
+  RiBarChart2Line,
   RiBookFill,
   RiBookLine,
   RiDashboardFill,
   RiDashboardLine,
+  RiExchangeFill,
+  RiExchangeLine,
   RiPriceTag3Fill,
   RiPriceTag3Line,
   RiTeamFill,
   RiTeamLine,
-  RiExchangeFill,
-  RiExchangeLine,
 } from '@remixicon/react';
 import { Link, Outlet } from 'react-router-dom';
 
@@ -66,7 +68,6 @@ const MenuGroup: {
         IconActive: RiArchiveFill,
         ability: { action: 'read', subject: 'library:book' },
       },
-
       {
         path: '/officer/library/members',
         label: 'Members',
@@ -80,6 +81,13 @@ const MenuGroup: {
         Icon: RiExchangeLine,
         IconActive: RiExchangeFill,
         ability: { action: 'read', subject: 'library:loan' },
+      },
+      {
+        path: '/officer/library/reports',
+        label: 'Reports',
+        Icon: RiBarChart2Line,
+        IconActive: RiBarChart2Fill,
+        ability: { action: 'read', subject: 'library:report' },
       },
     ],
   },

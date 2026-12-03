@@ -8,29 +8,57 @@ import {
 } from '@/components/ui/table';
 import type { ReportSummary } from '../types/report.type';
 
-function ReportTopBooks({ data }: { data?: ReportSummary['topBooks'] }) {
+function ReportTopBooks({
+  data,
+  isLoading,
+}: {
+  data?: ReportSummary['topBooks'];
+  isLoading?: boolean;
+}) {
+  const maxLoans = data?.length ? Math.max(...data.map((b) => b.total), 1) : 1;
+
   return (
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>#</TableHead>
-          <TableHead>Title</TableHead>
-          <TableHead>Total loans</TableHead>
+          <TableHead className="w-16">Rank</TableHead>
+          <TableHead>Book Title</TableHead>
+          <TableHead className="w-48">Popularity</TableHead>
+          <TableHead className="w-32 text-right">Total Loans</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
-        {data?.length ? (
-          data.map((book, index) => (
-            <TableRow key={book.bookId}>
-              <TableCell>{index + 1}</TableCell>
-              <TableCell>{book.title}</TableCell>
-              <TableCell>{book.total}</TableCell>
-            </TableRow>
-          ))
+        {isLoading ? (
+          <TableRow>
+            <TableCell colSpan={4} className="text-muted-foreground">
+              Loading report data...
+            </TableCell>
+          </TableRow>
+        ) : data?.length ? (
+          data.map((book, index) => {
+            const percentage = Math.round((book.total / maxLoans) * 100);
+            return (
+              <TableRow key={book.bookId}>
+                <TableCell className="font-medium">#{index + 1}</TableCell>
+                <TableCell className="font-medium">{book.title}</TableCell>
+                <TableCell>
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
+                    <div
+                      className="h-full rounded-full bg-primary transition-all"
+                      style={{ width: `${percentage}%` }}
+                    />
+                  </div>
+                </TableCell>
+                <TableCell className="text-right font-semibold">
+                  {book.total}
+                </TableCell>
+              </TableRow>
+            );
+          })
         ) : (
           <TableRow>
-            <TableCell colSpan={3} className="text-muted-foreground">
-              No loans in this range.
+            <TableCell colSpan={4} className="text-muted-foreground">
+              No loans recorded in this date range.
             </TableCell>
           </TableRow>
         )}
