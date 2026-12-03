@@ -19,6 +19,7 @@ function MemberCombobox({
       loadItems={async (s) => {
         const res = await MemberApi.findMany({
           ...(s && { search: `name:${s}` }),
+          eq: 'active:true',
           limit: 10,
         });
         return res.data.data.items;

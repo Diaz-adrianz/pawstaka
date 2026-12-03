@@ -8,6 +8,7 @@ function useInvalidateLoanSideEffects() {
   return () => {
     qc.invalidateQueries({ queryKey: loanKeys.lists() });
     qc.invalidateQueries({ queryKey: bookKeys.lists() });
+    qc.invalidateQueries({ queryKey: ['library', 'book', 'options'] });
     qc.invalidateQueries({ queryKey: ['library', 'report'] });
   };
 }

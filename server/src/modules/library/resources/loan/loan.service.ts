@@ -8,7 +8,9 @@ import {
   BookOutOfStockException,
   BookStockConflictException,
   LoanAlreadyReturnedException,
+  LoanDueDateException,
   LoanNotFoundException,
+  MemberInactiveException,
 } from '../../classes/exceptions/library.exception';
 import { Book } from '../../entities/book.entity';
 import { Loan } from '../../entities/loan.entity';
@@ -28,6 +30,11 @@ export class LoanService extends ResourceService<Loan> {
   }
 
   async borrow(dto: CreateLoanDto, handledBy: string) {
+    const borrowedAt = new Date();
+    const dueAt = new Date(dto.dueAt);
+    if (dueAt.getTime() <= borrowedAt.getTime())
+      throw new LoanDueDateException();
+
     return this.dataSource.transaction(async (manager) => {
       const book = await manager.findOne(Book, {
         where: { id: dto.bookId },
@@ -40,6 +47,7 @@ export class LoanService extends ResourceService<Loan> {
         where: { id: dto.memberId },
       });
       if (!member) throw new NotFoundException('Member not found.');
+      if (!member.active) throw new MemberInactiveException();
 
       book.stockAvailable -= 1;
       await manager.save(book);
@@ -47,8 +55,8 @@ export class LoanService extends ResourceService<Loan> {
       const loan = manager.create(Loan, {
         memberId: dto.memberId,
         bookId: dto.bookId,
-        borrowedAt: new Date(),
-        dueAt: new Date(dto.dueAt),
+        borrowedAt,
+        dueAt,
         status: LoanStatus.ACTIVE,
         handledBy,
       });

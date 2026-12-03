@@ -5,7 +5,6 @@ import {
   PageSection,
 } from '@/components/shared/page';
 import { ResourceListPagination } from '@/components/shared/resource-list';
-import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import {
   Table,
@@ -15,7 +14,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { useLoans } from '@/features/library';
+import { LoanStatusBadge, useLoans } from '@/features/library';
 import { useResourceQuery } from '@/lib/resource-query/hooks/use-resource-query';
 import { formatDate } from '@/utils/date';
 
@@ -55,13 +54,7 @@ const MyLoansPage = () => {
                       </TableCell>
                       <TableCell>{formatDate(loan.dueAt, 'PP')}</TableCell>
                       <TableCell>
-                        <Badge
-                          variant={
-                            loan.status === 'active' ? 'default' : 'secondary'
-                          }
-                        >
-                          {loan.status === 'active' ? 'Active' : 'Returned'}
-                        </Badge>
+                        <LoanStatusBadge loan={loan} />
                       </TableCell>
                       <TableCell>
                         {loan.returnedAt ? formatDate(loan.returnedAt, 'PP') : '—'}

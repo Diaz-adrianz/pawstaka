@@ -34,6 +34,18 @@ export class BookOutOfStockException extends ConflictException {
   }
 }
 
+export class MemberInactiveException extends ConflictException {
+  constructor() {
+    super('Member is inactive.');
+  }
+}
+
+export class LoanDueDateException extends BadRequestException {
+  constructor() {
+    super('Due date must be in the future.');
+  }
+}
+
 export class LoanAlreadyReturnedException extends ConflictException {
   constructor() {
     super('Loan has already been returned.');
