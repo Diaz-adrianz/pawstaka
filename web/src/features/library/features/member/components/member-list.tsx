@@ -144,4 +144,9 @@ function MemberListTable({
   );
 }
 
-export { MemberList, MemberListSearchFilter, MemberListTrashFilter, MemberListTable };
+export {
+  MemberList,
+  MemberListSearchFilter,
+  MemberListTrashFilter,
+  MemberListTable,
+};

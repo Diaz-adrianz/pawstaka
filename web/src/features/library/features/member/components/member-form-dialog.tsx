@@ -23,10 +23,7 @@ import { LoadingOverlay } from '@/components/shared/loading';
 import { NotFoundResourceEmpty } from '@/components/shared/not-found-empty';
 import { useCreateMember, useUpdateMember } from '../api/member.mutation';
 import { useMember } from '../api/member.query';
-import {
-  memberSchema,
-  type MemberValues,
-} from '../schemas/member.schema';
+import { memberSchema, type MemberValues } from '../schemas/member.schema';
 
 type MemberFormDialogPayload = { id: string };
 

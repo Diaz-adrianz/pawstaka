@@ -4,8 +4,19 @@ import {
 } from '@/components/shared/async-combobox';
 import { BookApi } from '../api/book.api';
 import type { Book } from '../types/book.type';
+import type { ApiParams } from '@/lib/axios/api.type';
 
 type BookComboboxItem = Pick<Book, 'id' | 'title' | 'stockAvailable'>;
+
+const load = async (s: string, params?: ApiParams) => {
+  const res = await BookApi.findMany({
+    ...params,
+    ...(s && { search: `title:${s}` }),
+    order: 'createdAt:desc',
+    limit: 10,
+  });
+  return res.data.data.items;
+};
 
 function BookCombobox({
   ...props
@@ -16,14 +27,7 @@ function BookCombobox({
   return (
     <AsyncComboboxSingle<BookComboboxItem>
       queryKey={['library', 'book', 'options']}
-      loadItems={async (s) => {
-        const res = await BookApi.findMany({
-          ...(s && { search: `title:${s}` }),
-          gt: 'stockAvailable:0',
-          limit: 10,
-        });
-        return res.data.data.items;
-      }}
+      loadItems={load}
       getItemKey={(book) => book.id}
       getItemLabel={(book) => book.title}
       {...props}
