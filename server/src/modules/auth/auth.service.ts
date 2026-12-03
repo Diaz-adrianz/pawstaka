@@ -25,7 +25,6 @@ import {
 import { CacheService } from '../../infra/cache/cache.service';
 import { UserStatus } from '../identity/enums/user-status.enum';
 import { SignUpDto } from './dto/sign-up.dto';
-import { RolesData } from '../../database/default/data/access-control/roles.data';
 
 type UserCache = {
   id: string;
@@ -111,7 +110,7 @@ export class AuthService {
       username: dto.username,
       email: dto.email,
       password: dto.password,
-      roles: [{ name: RolesData.MEMBER }],
+      roles: [{ name: 'Member' }],
       status: UserStatus.ACTIVE,
     });
 
