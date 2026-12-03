@@ -11,6 +11,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { LocalGuard } from './guards/local.guard';
+import { SignUpDto } from './dto/sign-up.dto';
 import { AuthService } from './auth.service';
 import { User } from '../identity/entities/user.entity';
 import { ReqUser } from '../../common/decorators/req-user.decorator';
@@ -54,6 +55,17 @@ export class AuthController {
     );
     this.setRefreshTokenCookie(res, result.tokens.refresh);
     return result;
+  }
+
+  // ================================================================
+  // Sign up
+  // ----------------------------------------------------------------
+  @NoAuth()
+  @ResSuccess({ message: 'Account created' })
+  @Post('sign-up')
+  async signUp(@Body() dto: SignUpDto) {
+    const user = await this.authService.signUp(dto);
+    return { id: user.id, username: user.username, email: user.email };
   }
 
   // ================================================================

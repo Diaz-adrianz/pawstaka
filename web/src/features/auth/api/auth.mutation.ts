@@ -12,6 +12,15 @@ export function useSignIn() {
   });
 }
 
+export function useSignUp({ onSuccess }: { onSuccess?: () => void } = {}) {
+  return useMutation({
+    mutationFn: AuthApi.signUp,
+    onSuccess: () => {
+      onSuccess?.();
+    },
+  });
+}
+
 export function useSignOut({
   silent,
   onSettled,
