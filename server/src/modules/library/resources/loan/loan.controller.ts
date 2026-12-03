@@ -23,7 +23,7 @@ export class LoanController {
   @Permission('library:loan:create')
   @Post()
   borrow(@Body() dto: CreateLoanDto) {
-    return this.loanService.borrow(dto, this.store.user.id);
+    return this.loanService.borrow(dto, this.store.user.name);
   }
 
   @Permission('library:loan:read')

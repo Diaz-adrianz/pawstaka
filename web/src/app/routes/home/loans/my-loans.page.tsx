@@ -49,24 +49,21 @@ const MyLoansPage = () => {
                   data.items.map((loan) => (
                     <TableRow key={loan.id}>
                       <TableCell>{loan.book?.title}</TableCell>
-                      <TableCell>
-                        {formatDate(loan.borrowedAt, 'PP')}
-                      </TableCell>
+                      <TableCell>{formatDate(loan.borrowedAt, 'PP')}</TableCell>
                       <TableCell>{formatDate(loan.dueAt, 'PP')}</TableCell>
                       <TableCell>
                         <LoanStatusBadge loan={loan} />
                       </TableCell>
                       <TableCell>
-                        {loan.returnedAt ? formatDate(loan.returnedAt, 'PP') : '—'}
+                        {loan.returnedAt
+                          ? formatDate(loan.returnedAt, 'PP')
+                          : '—'}
                       </TableCell>
                     </TableRow>
                   ))
                 ) : (
                   <TableRow>
-                    <TableCell
-                      colSpan={5}
-                      className="text-muted-foreground"
-                    >
+                    <TableCell colSpan={5} className="text-muted-foreground">
                       {isLoading ? 'Loading...' : 'No loans found.'}
                     </TableCell>
                   </TableRow>
@@ -78,7 +75,11 @@ const MyLoansPage = () => {
               <ResourceListPagination
                 total={data?.totalItems ?? 0}
                 page={query.state.page}
-                onPrev={query.state.page > 1 ? () => query.set('page', query.state.page - 1) : undefined}
+                onPrev={
+                  query.state.page > 1
+                    ? () => query.set('page', query.state.page - 1)
+                    : undefined
+                }
                 onNext={
                   data && query.state.page < data.totalPages
                     ? () => query.set('page', query.state.page + 1)

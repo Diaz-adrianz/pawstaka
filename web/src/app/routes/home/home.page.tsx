@@ -1,11 +1,11 @@
 import { Button } from '@/components/ui/button';
 import { Page, PageSection } from '@/components/shared/page';
-// import authStore from '@/stores/auth.store';
+import authStore from '@/stores/auth.store';
 import { TypingAnimation } from '@/components/ui/typing-animation';
 import { Link } from 'react-router-dom';
 
 const HomePage = () => {
-  // const authenticated = authStore((s) => s.status) === 'authenticated';
+  const authenticated = authStore((s) => s.status) === 'authenticated';
 
   return (
     <Page className="min-h-svh">
@@ -32,11 +32,11 @@ const HomePage = () => {
           <Button size="lg" asChild>
             <Link to="/catalog">Browse catalog</Link>
           </Button>
-          {/* {authenticated && (
-                <Button size="lg" variant="outline" asChild>
-                  <Link to="/loans">My loans</Link>
-                </Button>
-              )} */}
+          {authenticated && (
+            <Button size="lg" variant="outline" asChild>
+              <Link to="/loans">My loans</Link>
+            </Button>
+          )}
         </div>
       </PageSection>
     </Page>

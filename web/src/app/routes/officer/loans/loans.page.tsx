@@ -118,7 +118,8 @@ const LoansPage = () => {
                   {
                     accessorKey: 'borrowedAt',
                     header: 'Borrowed',
-                    cell: ({ row }) => formatDate(row.original.borrowedAt, 'PP'),
+                    cell: ({ row }) =>
+                      formatDate(row.original.borrowedAt, 'PP'),
                     enableSorting: false,
                   },
                   {

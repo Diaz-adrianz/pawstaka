@@ -29,11 +29,7 @@ type LoanBorrowDialogProps = {
   hide: () => void;
 };
 
-function LoanBorrowDialog({
-  open,
-  onOpenChange,
-  hide,
-}: LoanBorrowDialogProps) {
+function LoanBorrowDialog({ open, onOpenChange, hide }: LoanBorrowDialogProps) {
   const form = useForm<LoanValues>({
     resolver: yupResolver(loanSchema),
     mode: 'onChange',
@@ -86,9 +82,7 @@ function LoanBorrowDialog({
                     id={field.name}
                     name={field.name}
                     placeholder="Select member"
-                    onValueChange={(member) =>
-                      field.onChange(member?.id ?? '')
-                    }
+                    onValueChange={(member) => field.onChange(member?.id ?? '')}
                     onBlur={field.onBlur}
                     invalid={fieldState.invalid}
                   />

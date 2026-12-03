@@ -143,4 +143,9 @@ function CategoryListTable({
   );
 }
 
-export { CategoryList, CategoryListSearchFilter, CategoryListTrashFilter, CategoryListTable };
+export {
+  CategoryList,
+  CategoryListSearchFilter,
+  CategoryListTrashFilter,
+  CategoryListTable,
+};

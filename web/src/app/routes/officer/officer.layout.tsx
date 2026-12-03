@@ -31,8 +31,8 @@ import {
   RiDashboardLine,
   RiPriceTag3Fill,
   RiPriceTag3Line,
-  // RiExchangeFill,
-  // RiExchangeLine,
+  RiExchangeFill,
+  RiExchangeLine,
   // RiTeamFill,
   // RiTeamLine,
 } from '@remixicon/react';
@@ -73,13 +73,13 @@ const MenuGroup: {
       //   IconActive: RiTeamFill,
       //   ability: { action: 'read', subject: 'library:member' },
       // },
-      // {
-      //   path: '/officer/library/loans',
-      //   label: 'Loans',
-      //   Icon: RiExchangeLine,
-      //   IconActive: RiExchangeFill,
-      //   ability: { action: 'read', subject: 'library:loan' },
-      // },
+      {
+        path: '/officer/library/loans',
+        label: 'Loans',
+        Icon: RiExchangeLine,
+        IconActive: RiExchangeFill,
+        ability: { action: 'read', subject: 'library:loan' },
+      },
     ],
   },
 ];
