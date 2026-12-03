@@ -12,6 +12,7 @@ import CatalogPage from './catalog/catalog.page';
 // import MyLoansPage from './loans/my-loans.page';
 import { AuthRoute } from '@/components/shared/auth';
 import SettingsNotificationPage from './settings/settings-notification.page';
+import MyLoansPage from './loans/my-loans.page';
 
 const homeRoutes: RouteObject[] = [
   {
@@ -78,14 +79,14 @@ const homeRoutes: RouteObject[] = [
       </AuthRoute>
     ),
   },
-  // {
-  //   path: 'loans',
-  //   element: (
-  //     <AuthRoute>
-  //       <MyLoansPage />
-  //     </AuthRoute>
-  //   ),
-  // },
+  {
+    path: 'loans',
+    element: (
+      <AuthRoute>
+        <MyLoansPage />
+      </AuthRoute>
+    ),
+  },
 ];
 
 export default homeRoutes;

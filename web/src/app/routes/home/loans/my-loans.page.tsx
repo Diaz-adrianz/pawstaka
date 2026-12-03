@@ -5,7 +5,6 @@ import {
   PageSection,
 } from '@/components/shared/page';
 import { ResourceListPagination } from '@/components/shared/resource-list';
-import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import {
   Table,
@@ -15,7 +14,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { useLoans } from '@/features/library';
+import { LoanStatusBadge, useLoans } from '@/features/library';
 import { useResourceQuery } from '@/lib/resource-query/hooks/use-resource-query';
 import { formatDate } from '@/utils/date';
 
@@ -50,30 +49,21 @@ const MyLoansPage = () => {
                   data.items.map((loan) => (
                     <TableRow key={loan.id}>
                       <TableCell>{loan.book?.title}</TableCell>
-                      <TableCell>
-                        {formatDate(loan.borrowedAt, 'PP')}
-                      </TableCell>
+                      <TableCell>{formatDate(loan.borrowedAt, 'PP')}</TableCell>
                       <TableCell>{formatDate(loan.dueAt, 'PP')}</TableCell>
                       <TableCell>
-                        <Badge
-                          variant={
-                            loan.status === 'active' ? 'default' : 'secondary'
-                          }
-                        >
-                          {loan.status === 'active' ? 'Active' : 'Returned'}
-                        </Badge>
+                        <LoanStatusBadge loan={loan} />
                       </TableCell>
                       <TableCell>
-                        {loan.returnedAt ? formatDate(loan.returnedAt, 'PP') : '—'}
+                        {loan.returnedAt
+                          ? formatDate(loan.returnedAt, 'PP')
+                          : '—'}
                       </TableCell>
                     </TableRow>
                   ))
                 ) : (
                   <TableRow>
-                    <TableCell
-                      colSpan={5}
-                      className="text-muted-foreground"
-                    >
+                    <TableCell colSpan={5} className="text-muted-foreground">
                       {isLoading ? 'Loading...' : 'No loans found.'}
                     </TableCell>
                   </TableRow>
@@ -85,7 +75,11 @@ const MyLoansPage = () => {
               <ResourceListPagination
                 total={data?.totalItems ?? 0}
                 page={query.state.page}
-                onPrev={query.state.page > 1 ? () => query.set('page', query.state.page - 1) : undefined}
+                onPrev={
+                  query.state.page > 1
+                    ? () => query.set('page', query.state.page - 1)
+                    : undefined
+                }
                 onNext={
                   data && query.state.page < data.totalPages
                     ? () => query.set('page', query.state.page + 1)

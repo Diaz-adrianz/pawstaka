@@ -4,7 +4,7 @@ import CategoriesPage from './categories/categories.page';
 import BooksPage from './books/books.page';
 import StockPage from './stock/stock.page';
 import MembersPage from './members/members.page';
-// import LoansPage from './loans/loans.page';
+import LoansPage from './loans/loans.page';
 
 const officerRoutes: RouteObject[] = [
   {
@@ -18,7 +18,7 @@ const officerRoutes: RouteObject[] = [
       { path: 'books', element: <BooksPage /> },
       { path: 'stock', element: <StockPage /> },
       { path: 'members', element: <MembersPage /> },
-      // { path: 'loans', element: <LoansPage /> },
+      { path: 'loans', element: <LoansPage /> },
     ],
   },
 ];

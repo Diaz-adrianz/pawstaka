@@ -19,10 +19,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { LoadingOverlay } from '@/components/shared/loading';
 import { NotFoundResourceEmpty } from '@/components/shared/not-found-empty';
-import {
-  useCreateCategory,
-  useUpdateCategory,
-} from '../api/category.mutation';
+import { useCreateCategory, useUpdateCategory } from '../api/category.mutation';
 import { useCategory } from '../api/category.query';
 import {
   categorySchema,
@@ -75,13 +72,10 @@ function CategoryFormDialog({
 
   const save = (values: CategoryValues) => {
     if (payload)
-      toast.promise(
-        updateApi.mutateAsync({ id: payload.id, values }),
-        {
-          loading: 'Updating category...',
-          success: 'Category updated',
-        }
-      );
+      toast.promise(updateApi.mutateAsync({ id: payload.id, values }), {
+        loading: 'Updating category...',
+        success: 'Category updated',
+      });
     else
       toast.promise(createApi.mutateAsync(values), {
         loading: 'Creating category...',

@@ -116,7 +116,7 @@ function SignInForm() {
             <FieldDescription className="text-center">
               Don&apos;t have an account?
               <Button type="button" variant={'link'} size={'sm'} asChild>
-                <Link to={'/auth/sign-up'}>Sign up</Link>
+                <Link to={'/auth/signup'}>Sign up</Link>
               </Button>
             </FieldDescription>
           </Field>

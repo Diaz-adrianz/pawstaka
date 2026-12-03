@@ -13,8 +13,7 @@ export const CategoryApi = {
   findMany: (params: ApiParams) =>
     apiClient.get<ApiPaginatedResponse<Category>>(PRE, { params }),
   findOne: (id: string) => apiClient.get<ApiResponse<Category>>(PRE + id),
-  create: (values: CategoryValues) =>
-    apiClient.post<ApiResponse>(PRE, values),
+  create: (values: CategoryValues) => apiClient.post<ApiResponse>(PRE, values),
   update: (id: string, values: CategoryValues) =>
     apiClient.patch<ApiResponse>(PRE + id, values),
   archive: (id: string) => apiClient.patch<ApiResponse>(PRE + id + '/archive'),
