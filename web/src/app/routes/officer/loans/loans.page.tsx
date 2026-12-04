@@ -140,14 +140,9 @@ const LoansPage = () => {
                     enableSorting: false,
                   },
                   {
-                    accessorKey: 'fineAmount',
+                    accessorKey: 'fineCharges',
                     header: 'Fine',
-                    cell: ({ row }) =>
-                      new Intl.NumberFormat('id-ID', {
-                        style: 'currency',
-                        currency: 'IDR',
-                        maximumFractionDigits: 0,
-                      }).format(row.original.fineAmount ?? 0),
+                    cell: ({ row }) => formatPrice(row.original.fineCharges),
                     enableSorting: false,
                   },
                   {

@@ -76,6 +76,7 @@ export class LoanService extends ResourceService<Loan> {
     });
   }
 
+
   async returnLoan(id: string) {
     return this.dataSource.transaction(async (manager) => {
       const loan = await manager.findOne(Loan, {
@@ -108,11 +109,12 @@ export class LoanService extends ResourceService<Loan> {
 
       const lateDays = Math.max(
         0,
-        Math.round((returnedDateMs - dueDateMs) / (1000 * 60 * 60 * 24)),
+        Math.round((returnedDateMs - dueDateMs) / DAY_MS),
       );
 
       loan.returnedAt = returnedAt;
-      loan.fineAmount = lateDays * 1000;
+      loan.fineCharges =
+        book.finePrice !== null ? lateDays * book.finePrice : null;
       loan.status = LoanStatus.RETURNED;
       book.stockAvailable += 1;
 
@@ -120,6 +122,7 @@ export class LoanService extends ResourceService<Loan> {
       return manager.save(loan);
     });
   }
+
 
   async findMany(rq: ResourceQuery) {
     return this.loanRepo.findAndCount({

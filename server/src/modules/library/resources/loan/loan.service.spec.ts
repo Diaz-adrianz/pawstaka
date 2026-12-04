@@ -15,11 +15,13 @@ const book = (
   stockTotal: number,
   stockAvailable: number,
   price: number | null = null,
+  finePrice: number | null = null,
 ) => ({
   id: 'b1',
   stockTotal,
   stockAvailable,
   price,
+  finePrice,
 });
 const member = { id: 'm1', userId: 'u1', active: true };
 const daysFromNow = (days: number) =>
@@ -235,7 +237,7 @@ describe('LoanService', () => {
       status: LoanStatus.ACTIVE,
     };
 
-    const b = book(2, 1);
+    const b = book(2, 1, null, 1000);
     manager.findOne
       .mockResolvedValueOnce(loan)
       .mockResolvedValueOnce(b);
@@ -243,7 +245,7 @@ describe('LoanService', () => {
     try {
       const result = await service.returnLoan('l2');
 
-      expect(result.fineAmount).toBe(0);
+      expect(result.fineCharges).toBe(0);
       expect(result.status).toBe(LoanStatus.RETURNED);
     } finally {
       jest.useRealTimers();
@@ -264,7 +266,7 @@ describe('LoanService', () => {
       status: LoanStatus.ACTIVE,
     };
 
-    const b = book(2, 1);
+    const b = book(2, 1, null, 1000);
     manager.findOne
       .mockResolvedValueOnce(loan)
       .mockResolvedValueOnce(b);
@@ -272,7 +274,7 @@ describe('LoanService', () => {
     try {
       const result = await service.returnLoan('l3');
 
-      expect(result.fineAmount).toBe(2000);
+      expect(result.fineCharges).toBe(2000);
       expect(result.status).toBe(LoanStatus.RETURNED);
     } finally {
       jest.useRealTimers();
@@ -292,7 +294,7 @@ describe('LoanService', () => {
       status: LoanStatus.ACTIVE,
     };
 
-    const b = book(2, 1);
+    const b = book(2, 1, null, 1000);
     manager.findOne
       .mockResolvedValueOnce(loan)
       .mockResolvedValueOnce(b);
@@ -300,7 +302,7 @@ describe('LoanService', () => {
     try {
       const result = await service.returnLoan('l4');
 
-      expect(result.fineAmount).toBe(1000);
+      expect(result.fineCharges).toBe(1000);
       expect(result.status).toBe(LoanStatus.RETURNED);
     } finally {
       jest.useRealTimers();

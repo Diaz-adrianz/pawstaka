@@ -37,9 +37,6 @@ export class Loan {
   @Column('timestamptz', { nullable: true })
   returnedAt: Date | null;
 
-  @Column('integer', { default: 0 })
-  fineAmount: number;
-
   @Index()
   @Column('enum', { enum: LoanStatus, enumName: 'loan_status_enum' })
   status: LoanStatus;
