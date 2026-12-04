@@ -11,14 +11,20 @@ import { Loan } from '../../entities/loan.entity';
 import { LoanStatus } from '../../enums/loan-status.enum';
 import { LoanService } from './loan.service';
 
-const book = (stockTotal: number, stockAvailable: number) => ({
+const book = (
+  stockTotal: number,
+  stockAvailable: number,
+  price: number | null = null,
+) => ({
   id: 'b1',
   stockTotal,
   stockAvailable,
+  price,
 });
 const member = { id: 'm1', userId: 'u1', active: true };
-const futureDue = () =>
-  new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
+const daysFromNow = (days: number) =>
+  new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString();
+const futureDue = () => daysFromNow(7);
 
 function setup() {
   const manager = {
@@ -102,6 +108,52 @@ describe('LoanService', () => {
       ),
     ).rejects.toBeInstanceOf(LoanDueDateException);
     expect(dataSource.transaction).not.toHaveBeenCalled();
+  });
+
+  it('stores cost as book price x days borrowed', async () => {
+    const { manager, service } = setup();
+    manager.findOne
+      .mockResolvedValueOnce(book(2, 2, 1500))
+      .mockResolvedValueOnce(member);
+
+    const loan = await service.borrow(
+      { memberId: 'm1', bookId: 'b1', dueAt: daysFromNow(3) },
+      'staff-1',
+    );
+
+    expect(loan.cost).toBe(4500);
+  });
+
+  it('charges at least one day', async () => {
+    const { manager, service } = setup();
+    manager.findOne
+      .mockResolvedValueOnce(book(2, 2, 1500))
+      .mockResolvedValueOnce(member);
+
+    const loan = await service.borrow(
+      {
+        memberId: 'm1',
+        bookId: 'b1',
+        dueAt: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
+      },
+      'staff-1',
+    );
+
+    expect(loan.cost).toBe(1500);
+  });
+
+  it('leaves cost null when the book has no price (free)', async () => {
+    const { manager, service } = setup();
+    manager.findOne
+      .mockResolvedValueOnce(book(2, 2))
+      .mockResolvedValueOnce(member);
+
+    const loan = await service.borrow(
+      { memberId: 'm1', bookId: 'b1', dueAt: futureDue() },
+      'staff-1',
+    );
+
+    expect(loan.cost).toBeNull();
   });
 
   it('rejects a second return and does not touch stock', async () => {

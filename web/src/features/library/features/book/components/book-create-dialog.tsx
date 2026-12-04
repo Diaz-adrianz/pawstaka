@@ -60,6 +60,8 @@ function BookCreateDialog({ open, onOpenChange, hide }: DialogState) {
       shelfLocation: '',
       category: undefined,
       stockTotal: 0,
+      price: null,
+      finePrice: null,
     },
   });
 
@@ -274,6 +276,44 @@ function BookCreateDialog({ open, onOpenChange, hide }: DialogState) {
                 </Field>
               )}
             />
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Controller
+                name="price"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor={field.name}>Price (per day)</FieldLabel>
+                    <Input
+                      {...field}
+                      value={field.value ?? ''}
+                      id={field.name}
+                      type="number"
+                      placeholder="Empty = free"
+                      aria-invalid={fieldState.invalid}
+                    />
+                    {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                  </Field>
+                )}
+              />
+              <Controller
+                name="finePrice"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor={field.name}>Fine price</FieldLabel>
+                    <Input
+                      {...field}
+                      value={field.value ?? ''}
+                      id={field.name}
+                      type="number"
+                      aria-invalid={fieldState.invalid}
+                    />
+                    {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                  </Field>
+                )}
+              />
+            </div>
 
             <Separator />
 

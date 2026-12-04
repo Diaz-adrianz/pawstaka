@@ -73,6 +73,14 @@ export class Book {
   @Column('int')
   stockAvailable: number;
 
+  // Rental price per day (IDR). null = free.
+  @Column('int', { nullable: true })
+  price: number | null;
+
+  // Fine price (IDR). null = not set.
+  @Column('int', { nullable: true })
+  finePrice: number | null;
+
   @CreateDateColumn({ type: 'timestamptz' })
   createdAt: Date;
 
