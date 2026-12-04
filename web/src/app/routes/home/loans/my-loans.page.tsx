@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/table';
 import { LoanStatusBadge, useLoans } from '@/features/library';
 import { useResourceQuery } from '@/lib/resource-query/hooks/use-resource-query';
+import { formatPrice } from '@/utils/currency';
 import { formatDate } from '@/utils/date';
 
 const MyLoansPage = () => {
@@ -40,6 +41,7 @@ const MyLoansPage = () => {
                   <TableHead>Book</TableHead>
                   <TableHead>Borrowed</TableHead>
                   <TableHead>Due</TableHead>
+                  <TableHead>Cost</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead>Returned</TableHead>
                 </TableRow>
@@ -51,6 +53,7 @@ const MyLoansPage = () => {
                       <TableCell>{loan.book?.title}</TableCell>
                       <TableCell>{formatDate(loan.borrowedAt, 'PP')}</TableCell>
                       <TableCell>{formatDate(loan.dueAt, 'PP')}</TableCell>
+                      <TableCell>{formatPrice(loan.cost)}</TableCell>
                       <TableCell>
                         <LoanStatusBadge loan={loan} />
                       </TableCell>
@@ -63,7 +66,10 @@ const MyLoansPage = () => {
                   ))
                 ) : (
                   <TableRow>
-                    <TableCell colSpan={5} className="text-muted-foreground">
+                    <TableCell
+                      colSpan={6}
+                      className="text-muted-foreground"
+                    >
                       {isLoading ? 'Loading...' : 'No loans found.'}
                     </TableCell>
                   </TableRow>

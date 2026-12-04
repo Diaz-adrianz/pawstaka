@@ -20,6 +20,8 @@ export type Book = {
   category?: Category;
   stockTotal: number;
   stockAvailable: number;
+  price: number | null;
+  finePrice: number | null;
   createdAt: string;
   updatedAt: string;
 };
@@ -40,6 +42,8 @@ export type CreateData = {
   shelfLocation?: string | null;
   categoryId: string;
   stockTotal: number;
+  price?: number | null;
+  finePrice?: number | null;
   cover?: string | null;
 };
 
@@ -58,5 +62,7 @@ export type UpdateData = {
   shelfLocation?: string | null;
   categoryId?: string;
   stockTotal?: number;
+  price?: number | null;
+  finePrice?: number | null;
   cover?: string | null;
 };

@@ -29,6 +29,8 @@ const createBookSchema = y.object({
     .integer()
     .min(0)
     .required('Stock total is required'),
+  price: nullableNumber.integer().min(0),
+  finePrice: nullableNumber.integer().min(0),
 });
 
 type CreateBookValues = y.InferType<typeof createBookSchema>;
@@ -47,6 +49,8 @@ const updateBookSchema = y.object({
   description: nullableString,
   shelfLocation: nullableString,
   category: y.mixed<CategoryComboboxItem>().optional(),
+  price: nullableNumber.integer().min(0),
+  finePrice: nullableNumber.integer().min(0),
 });
 
 type UpdateBookValues = y.InferType<typeof updateBookSchema>;

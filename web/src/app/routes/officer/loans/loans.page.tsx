@@ -20,6 +20,7 @@ import {
 import { useDialogState } from '@/hooks/use-dialog';
 import { usePortalBase } from '@/hooks/use-portal-base';
 import { useResourceQuery } from '@/lib/resource-query/hooks/use-resource-query';
+import { formatPrice } from '@/utils/currency';
 import { formatDate } from '@/utils/date';
 import { Can } from '@casl/react';
 import { RiAddLine } from '@remixicon/react';
@@ -135,6 +136,12 @@ const LoansPage = () => {
                       row.original.returnedAt
                         ? formatDate(row.original.returnedAt, 'PP')
                         : '—',
+                    enableSorting: false,
+                  },
+                  {
+                    accessorKey: 'cost',
+                    header: 'Cost',
+                    cell: ({ row }) => formatPrice(row.original.cost),
                     enableSorting: false,
                   },
                   {

@@ -24,6 +24,7 @@ import {
 } from '@/features/library';
 import { useDialogState } from '@/hooks/use-dialog';
 import { useResourceQuery } from '@/lib/resource-query/hooks/use-resource-query';
+import { formatPrice, formatRupiah } from '@/utils/currency';
 import { Can } from '@casl/react';
 import { RiAddLine } from '@remixicon/react';
 
@@ -133,6 +134,28 @@ const BooksPage = () => {
                     cell: ({ row }) => (
                       <p className="text-muted-foreground">
                         {row.original.isbn}
+                      </p>
+                    ),
+                    enableSorting: false,
+                  },
+                  {
+                    accessorKey: 'price',
+                    header: () => 'Price / day',
+                    cell: ({ row }) => (
+                      <p className="text-muted-foreground">
+                        {formatPrice(row.original.price)}
+                      </p>
+                    ),
+                    enableSorting: false,
+                  },
+                  {
+                    accessorKey: 'finePrice',
+                    header: () => 'Fine price',
+                    cell: ({ row }) => (
+                      <p className="text-muted-foreground">
+                        {row.original.finePrice
+                          ? formatRupiah(row.original.finePrice)
+                          : '—'}
                       </p>
                     ),
                     enableSorting: false,
