@@ -112,6 +112,26 @@ const LoansPage = () => {
                     enableSorting: false,
                   },
                   {
+                    accessorKey: 'returnedAt',
+                    header: 'Returned',
+                    cell: ({ row }) =>
+                      row.original.returnedAt
+                        ? formatDate(row.original.returnedAt, 'PP')
+                        : '-',
+                    enableSorting: false,
+                  },
+                  {
+                    accessorKey: 'fineAmount',
+                    header: 'Fine',
+                    cell: ({ row }) =>
+                      new Intl.NumberFormat('id-ID', {
+                        style: 'currency',
+                        currency: 'IDR',
+                        maximumFractionDigits: 0,
+                      }).format(row.original.fineAmount ?? 0),
+                    enableSorting: false,
+                  },
+                  {
                     accessorKey: 'status',
                     header: 'Status',
                     cell: ({ row }) => (

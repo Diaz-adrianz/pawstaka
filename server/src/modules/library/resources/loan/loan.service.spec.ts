@@ -111,6 +111,7 @@ describe('LoanService', () => {
     const loan = {
       id: 'l1',
       bookId: 'b1',
+      dueAt: new Date('2026-12-02T00:00:00.000Z'),
       returnedAt: null,
       status: LoanStatus.ACTIVE,
     };
@@ -128,5 +129,90 @@ describe('LoanService', () => {
       Book,
       expect.objectContaining({ lock: { mode: 'pessimistic_write' } }),
     );
+  });
+  it('sets fine to zero when the book is returned on time', async () => {
+    const { manager, service } = setup();
+
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date('2026-12-02T03:00:00.000Z'));
+
+    const loan = {
+      id: 'l2',
+      bookId: 'b1',
+      dueAt: new Date('2026-12-02T00:00:00.000Z'),
+      returnedAt: null,
+      status: LoanStatus.ACTIVE,
+    };
+
+    const b = book(2, 1);
+    manager.findOne
+      .mockResolvedValueOnce(loan)
+      .mockResolvedValueOnce(b);
+
+    try {
+      const result = await service.returnLoan('l2');
+
+      expect(result.fineAmount).toBe(0);
+      expect(result.status).toBe(LoanStatus.RETURNED);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('calculates fine of Rp1000 per late day', async () => {
+    const { manager, service } = setup();
+
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date('2026-12-02T03:00:00.000Z'));
+
+    const loan = {
+      id: 'l3',
+      bookId: 'b1',
+      dueAt: new Date('2026-11-30T00:00:00.000Z'),
+      returnedAt: null,
+      status: LoanStatus.ACTIVE,
+    };
+
+    const b = book(2, 1);
+    manager.findOne
+      .mockResolvedValueOnce(loan)
+      .mockResolvedValueOnce(b);
+
+    try {
+      const result = await service.returnLoan('l3');
+
+      expect(result.fineAmount).toBe(2000);
+      expect(result.status).toBe(LoanStatus.RETURNED);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+  it('calculates fine of Rp1000 for one late day', async () => {
+    const { manager, service } = setup();
+
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date('2026-12-02T03:00:00.000Z'));
+
+    const loan = {
+      id: 'l4',
+      bookId: 'b1',
+      dueAt: new Date('2026-12-01T00:00:00.000Z'),
+      returnedAt: null,
+      status: LoanStatus.ACTIVE,
+    };
+
+    const b = book(2, 1);
+    manager.findOne
+      .mockResolvedValueOnce(loan)
+      .mockResolvedValueOnce(b);
+
+    try {
+      const result = await service.returnLoan('l4');
+
+      expect(result.fineAmount).toBe(1000);
+      expect(result.status).toBe(LoanStatus.RETURNED);
+    } finally {
+      jest.useRealTimers();
+    }
   });
 });
