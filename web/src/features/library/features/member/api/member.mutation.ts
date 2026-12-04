@@ -3,7 +3,9 @@ import { MemberApi } from './member.api';
 import { memberKeys } from './member.query';
 import type { MemberValues } from '../schemas/member.schema';
 
-export function useCreateMember({ onSuccess }: { onSuccess?: () => void } = {}) {
+export function useCreateMember({
+  onSuccess,
+}: { onSuccess?: () => void } = {}) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: MemberApi.create,
@@ -14,7 +16,9 @@ export function useCreateMember({ onSuccess }: { onSuccess?: () => void } = {}) 
   });
 }
 
-export function useUpdateMember({ onSuccess }: { onSuccess?: () => void } = {}) {
+export function useUpdateMember({
+  onSuccess,
+}: { onSuccess?: () => void } = {}) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: ({ id, values }: { id: string; values: MemberValues }) =>

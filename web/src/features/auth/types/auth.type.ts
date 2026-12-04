@@ -15,3 +15,9 @@ export type RefreshApiResponse = ApiResponse<{
     refresh: string;
   };
 }>;
+
+export type SignUpApiResponse = ApiResponse<{
+  id: string;
+  username: string;
+  email: string;
+}>;

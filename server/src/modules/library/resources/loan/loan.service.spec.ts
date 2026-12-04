@@ -3,6 +3,8 @@ import {
   BookOutOfStockException,
   BookStockConflictException,
   LoanAlreadyReturnedException,
+  LoanDueDateException,
+  MemberInactiveException,
 } from '../../classes/exceptions/library.exception';
 import { Book } from '../../entities/book.entity';
 import { Loan } from '../../entities/loan.entity';
@@ -14,7 +16,9 @@ const book = (stockTotal: number, stockAvailable: number) => ({
   stockTotal,
   stockAvailable,
 });
-const member = { id: 'm1', userId: 'u1' };
+const member = { id: 'm1', userId: 'u1', active: true };
+const futureDue = () =>
+  new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
 
 function setup() {
   const manager = {
@@ -37,7 +41,7 @@ describe('LoanService', () => {
         {
           memberId: 'm1',
           bookId: 'b1',
-          dueAt: '2026-12-01T00:00:00.000Z',
+          dueAt: futureDue(),
         },
         'staff-1',
       ),
@@ -54,7 +58,7 @@ describe('LoanService', () => {
       {
         memberId: 'm1',
         bookId: 'b1',
-        dueAt: '2026-12-01T00:00:00.000Z',
+        dueAt: futureDue(),
       },
       'staff-1',
     );
@@ -65,6 +69,39 @@ describe('LoanService', () => {
       Book,
       expect.objectContaining({ lock: { mode: 'pessimistic_write' } }),
     );
+  });
+
+  it('rejects borrow for an inactive member and does not touch stock', async () => {
+    const { manager, service } = setup();
+    const b = book(2, 2);
+    manager.findOne
+      .mockResolvedValueOnce(b)
+      .mockResolvedValueOnce({ ...member, active: false });
+
+    await expect(
+      service.borrow(
+        { memberId: 'm1', bookId: 'b1', dueAt: futureDue() },
+        'staff-1',
+      ),
+    ).rejects.toBeInstanceOf(MemberInactiveException);
+    expect(b.stockAvailable).toBe(2);
+    expect(manager.save).not.toHaveBeenCalled();
+  });
+
+  it('rejects a due date in the past before opening a transaction', async () => {
+    const { dataSource, service } = setup();
+
+    await expect(
+      service.borrow(
+        {
+          memberId: 'm1',
+          bookId: 'b1',
+          dueAt: new Date(Date.now() - 1000).toISOString(),
+        },
+        'staff-1',
+      ),
+    ).rejects.toBeInstanceOf(LoanDueDateException);
+    expect(dataSource.transaction).not.toHaveBeenCalled();
   });
 
   it('rejects a second return and does not touch stock', async () => {
@@ -116,7 +153,8 @@ describe('LoanService', () => {
       status: LoanStatus.ACTIVE,
     };
     const b = book(2, 1);
-    manager.findOne
+    manager
+      .findOne
       .mockResolvedValueOnce(loan)
       .mockResolvedValueOnce(b);
 
@@ -130,6 +168,7 @@ describe('LoanService', () => {
       expect.objectContaining({ lock: { mode: 'pessimistic_write' } }),
     );
   });
+
   it('sets fine to zero when the book is returned on time', async () => {
     const { manager, service } = setup();
 
@@ -216,3 +255,6 @@ describe('LoanService', () => {
     }
   });
 });
+
+
+

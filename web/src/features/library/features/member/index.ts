@@ -17,6 +17,7 @@ export {
   MemberListTrashFilter,
 } from './components/member-list';
 export { MemberActions } from './components/member-actions';
+export { MemberCard, MemberCardSkeleton } from './components/member-card';
 export {
   MemberCombobox,
   type MemberComboboxItem,

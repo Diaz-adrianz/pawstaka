@@ -6,6 +6,8 @@ import {
   RiComputerLine,
   RiKeyFill,
   RiKeyLine,
+  RiTeamFill,
+  RiTeamLine,
 } from '@remixicon/react';
 import { useMenu } from '@/hooks/use-menu';
 import type { Menu } from '@/types/menu.type';
@@ -18,6 +20,12 @@ const Menu: Menu[] = [
     label: 'Profile',
     Icon: RiAccountCircleLine,
     IconActive: RiAccountCircleFill,
+  },
+  {
+    path: '/profile/member',
+    label: 'My Member',
+    Icon: RiTeamLine,
+    IconActive: RiTeamFill,
   },
   {
     path: '/profile/accounts',

@@ -22,6 +22,7 @@ import { MemberCombobox } from '../../member/components/member-combobox';
 import { useBorrowLoan } from '../api/loan.mutation';
 import { loanSchema, type LoanValues } from '../schemas/loan.schema';
 import { formatDate } from '@/utils/date';
+import { useState } from 'react';
 
 type LoanBorrowDialogProps = {
   open: boolean;
@@ -29,11 +30,9 @@ type LoanBorrowDialogProps = {
   hide: () => void;
 };
 
-function LoanBorrowDialog({
-  open,
-  onOpenChange,
-  hide,
-}: LoanBorrowDialogProps) {
+function LoanBorrowDialog({ open, onOpenChange, hide }: LoanBorrowDialogProps) {
+  const [container, setContainer] = useState<HTMLElement | null>(null);
+
   const form = useForm<LoanValues>({
     resolver: yupResolver(loanSchema),
     mode: 'onChange',
@@ -65,7 +64,7 @@ function LoanBorrowDialog({
         onOpenChange(next);
       }}
     >
-      <DialogContent>
+      <DialogContent ref={setContainer}>
         <DialogHeader>
           <DialogTitle>Borrow Book</DialogTitle>
         </DialogHeader>
@@ -83,12 +82,12 @@ function LoanBorrowDialog({
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor={field.name}>Member</FieldLabel>
                   <MemberCombobox
+                    params={{ eq: `active:true` }}
+                    container={container}
                     id={field.name}
                     name={field.name}
                     placeholder="Select member"
-                    onValueChange={(member) =>
-                      field.onChange(member?.id ?? '')
-                    }
+                    onValueChange={(member) => field.onChange(member?.id ?? '')}
                     onBlur={field.onBlur}
                     invalid={fieldState.invalid}
                   />
@@ -106,6 +105,8 @@ function LoanBorrowDialog({
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor={field.name}>Book</FieldLabel>
                   <BookCombobox
+                    params={{ gt: `stockAvailable:0` }}
+                    container={container}
                     id={field.name}
                     name={field.name}
                     placeholder="Select book"

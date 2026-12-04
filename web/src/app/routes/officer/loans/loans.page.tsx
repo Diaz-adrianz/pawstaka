@@ -1,3 +1,4 @@
+
 import { NumberingCell } from '@/components/shared/data-table';
 import {
   Page,
@@ -5,7 +6,6 @@ import {
   PageNav,
   PageSection,
 } from '@/components/shared/page';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -14,6 +14,8 @@ import {
   LoanBorrowDialog,
   LoanList,
   LoanListTable,
+  LoanStatusBadge,
+  getToday,
   useLoanMutations,
 } from '@/features/library';
 import { useDialogState } from '@/hooks/use-dialog';
@@ -36,6 +38,28 @@ const LoansPage = () => {
     mutations = useLoanMutations();
 
   const status = query.state.eq?.status;
+  const tab = query.state.lt?.dueAt
+    ? 'overdue'
+    : status
+      ? String(status)
+      : 'all';
+
+  const selectTab = (next: string) =>
+    query.batch([
+      {
+        type: 'set',
+        key: 'eq',
+        value:
+          next === 'all'
+            ? undefined
+            : { status: next === 'overdue' ? 'active' : next },
+      },
+      {
+        type: 'set',
+        key: 'lt',
+        value: next === 'overdue' ? { dueAt: getToday() } : undefined,
+      },
+    ]);
 
   return (
     <Page className="min-h-svh">
@@ -63,18 +87,11 @@ const LoansPage = () => {
           <CardContent>
             <LoanList query={query}>
               <div className="mb-8">
-                <Tabs
-                  value={status ? String(status) : 'all'}
-                  onValueChange={(next) =>
-                    query.set(
-                      'eq',
-                      next === 'all' ? undefined : { status: next }
-                    )
-                  }
-                >
+                <Tabs value={tab} onValueChange={selectTab}>
                   <TabsList>
                     <TabsTrigger value="all">All</TabsTrigger>
                     <TabsTrigger value="active">Active</TabsTrigger>
+                    <TabsTrigger value="overdue">Overdue</TabsTrigger>
                     <TabsTrigger value="returned">Returned</TabsTrigger>
                   </TabsList>
                 </Tabs>
@@ -102,7 +119,8 @@ const LoansPage = () => {
                   {
                     accessorKey: 'borrowedAt',
                     header: 'Borrowed',
-                    cell: ({ row }) => formatDate(row.original.borrowedAt, 'PP'),
+                    cell: ({ row }) =>
+                      formatDate(row.original.borrowedAt, 'PP'),
                     enableSorting: false,
                   },
                   {
@@ -134,19 +152,7 @@ const LoansPage = () => {
                   {
                     accessorKey: 'status',
                     header: 'Status',
-                    cell: ({ row }) => (
-                      <Badge
-                        variant={
-                          row.original.status === 'active'
-                            ? 'default'
-                            : 'secondary'
-                        }
-                      >
-                        {row.original.status === 'active'
-                          ? 'Active'
-                          : 'Returned'}
-                      </Badge>
-                    ),
+                    cell: ({ row }) => <LoanStatusBadge loan={row.original} />,
                     enableSorting: false,
                   },
                   {

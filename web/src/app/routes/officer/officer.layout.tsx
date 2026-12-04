@@ -31,10 +31,10 @@ import {
   RiDashboardLine,
   RiPriceTag3Fill,
   RiPriceTag3Line,
-  // RiExchangeFill,
-  // RiExchangeLine,
-  // RiTeamFill,
-  // RiTeamLine,
+  RiTeamFill,
+  RiTeamLine,
+  RiExchangeFill,
+  RiExchangeLine,
 } from '@remixicon/react';
 import { Link, Outlet } from 'react-router-dom';
 
@@ -66,20 +66,21 @@ const MenuGroup: {
         IconActive: RiArchiveFill,
         ability: { action: 'read', subject: 'library:book' },
       },
-      // {
-      //   path: '/officer/library/members',
-      //   label: 'Members',
-      //   Icon: RiTeamLine,
-      //   IconActive: RiTeamFill,
-      //   ability: { action: 'read', subject: 'library:member' },
-      // },
-      // {
-      //   path: '/officer/library/loans',
-      //   label: 'Loans',
-      //   Icon: RiExchangeLine,
-      //   IconActive: RiExchangeFill,
-      //   ability: { action: 'read', subject: 'library:loan' },
-      // },
+
+      {
+        path: '/officer/library/members',
+        label: 'Members',
+        Icon: RiTeamLine,
+        IconActive: RiTeamFill,
+        ability: { action: 'read', subject: 'library:member' },
+      },
+      {
+        path: '/officer/library/loans',
+        label: 'Loans',
+        Icon: RiExchangeLine,
+        IconActive: RiExchangeFill,
+        ability: { action: 'read', subject: 'library:loan' },
+      },
     ],
   },
 ];
