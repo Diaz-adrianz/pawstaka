@@ -25,8 +25,6 @@ import { useAbility } from '@casl/react';
 import {
   RiArchiveFill,
   RiArchiveLine,
-  RiBarChart2Fill,
-  RiBarChart2Line,
   RiBookFill,
   RiBookLine,
   RiDashboardFill,
@@ -81,13 +79,6 @@ const MenuGroup: {
         Icon: RiExchangeLine,
         IconActive: RiExchangeFill,
         ability: { action: 'read', subject: 'library:loan' },
-      },
-      {
-        path: '/officer/library/reports',
-        label: 'Reports',
-        Icon: RiBarChart2Line,
-        IconActive: RiBarChart2Fill,
-        ability: { action: 'read', subject: 'library:report' },
       },
     ],
   },
