@@ -1,75 +1,94 @@
-// import { useState } from 'react';
+﻿import { useState } from 'react';
 import {
   Page,
-  // PageHeader,
-  // PageNav,
-  // PageSection,
+  PageHeader,
+  PageNav,
+  PageSection,
 } from '@/components/shared/page';
-// import { DatePickerSingle } from '@/components/shared/date-picker';
-// import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-// import { Field, FieldLabel } from '@/components/ui/field';
-// import {
-//   ReportSummaryCards,
-//   ReportTopBooks,
-//   useReportSummary,
-// } from '@/features/library';
-// import { Can } from '@casl/react';
+import {
+  DatePickerRange,
+  type DateRangeValue,
+} from '@/components/shared/date-picker';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  ReportCategoriesBadges,
+  ReportLoanTrendsChart,
+  ReportSummaryCards,
+  ReportTopBooks,
+  useReportSummary,
+} from '@/features/library';
+import { Can } from '@casl/react';
 
 const OfficerPage = () => {
-  // const [from, setFrom] = useState<string | null>(null);
-  // const [to, setTo] = useState<string | null>(null);
+  const [date, setDate] = useState<DateRangeValue>({ from: null, to: null });
 
-  // const { data } = useReportSummary({
-  //   from: from ?? undefined,
-  //   to: to ?? undefined,
-  // });
+  const { data, isLoading } = useReportSummary({
+    from: date.from ?? undefined,
+    to: date.to ?? undefined,
+  });
 
   return (
     <Page className="min-h-svh">
-      Dashboard
-      {/* <PageNav
+      <PageNav
         items={[
           { label: 'Dashboard', path: '/officer' },
           { label: 'Library' },
           { label: 'Reports' },
         ]}
       />
-      <PageHeader title="Reports" />
-      <PageSection>
-        <Can I={'read'} a={'library:report'}>
-          <div className="mb-6 flex flex-wrap gap-4">
-            <Field className="w-48">
-              <FieldLabel htmlFor="report-from">From</FieldLabel>
-              <DatePickerSingle
-                id="report-from"
-                value={from}
-                onValueChange={setFrom}
-                placeholder="From date"
-              />
-            </Field>
-            <Field className="w-48">
-              <FieldLabel htmlFor="report-to">To</FieldLabel>
-              <DatePickerSingle
-                id="report-to"
-                value={to}
-                onValueChange={setTo}
-                placeholder="To date"
-              />
-            </Field>
+      <Can I={'read'} a={'library:report'}>
+        <PageHeader
+          title="Library Reports"
+          action={
+            <DatePickerRange
+              placeholder="Date range"
+              min={1}
+              value={date}
+              onValueChange={setDate}
+            />
+          }
+        />
+        <PageSection>
+          <ReportSummaryCards data={data} isLoading={isLoading} />
+
+          <div className="mt-6 grid gap-6 lg:grid-cols-12">
+            <div className="flex flex-col gap-6 lg:col-span-7">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Tren Peminjaman & Pengembalian</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ReportLoanTrendsChart
+                    data={data?.loanTrends}
+                    isLoading={isLoading}
+                  />
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Daftar Kategori</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ReportCategoriesBadges
+                    data={data?.categories}
+                    isLoading={isLoading}
+                  />
+                </CardContent>
+              </Card>
+            </div>
+
+            <Card className="lg:col-span-5">
+              <CardHeader>
+                <CardTitle>Daftar Buku Terpopuler</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ReportTopBooks data={data?.topBooks} isLoading={isLoading} />
+              </CardContent>
+            </Card>
           </div>
-
-          <ReportSummaryCards data={data} />
-
-          <Card className="mt-6">
-            <CardHeader>
-              <CardTitle>Top books</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ReportTopBooks data={data?.topBooks} />
-            </CardContent>
-          </Card>
-        </Can>
-      </PageSection> */}
+        </PageSection>
+      </Can>
     </Page>
   );
 };
