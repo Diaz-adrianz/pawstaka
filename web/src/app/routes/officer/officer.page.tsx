@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import {
   Page,
   PageHeader,
@@ -11,6 +11,8 @@ import {
 } from '@/components/shared/date-picker';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
+  ReportCategoriesBadges,
+  ReportLoanTrendsChart,
   ReportSummaryCards,
   ReportTopBooks,
   useReportSummary,
@@ -49,14 +51,42 @@ const OfficerPage = () => {
         <PageSection>
           <ReportSummaryCards data={data} isLoading={isLoading} />
 
-          <Card className="mt-6">
-            <CardHeader>
-              <CardTitle>Top 5 Most Borrowed Books</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ReportTopBooks data={data?.topBooks} isLoading={isLoading} />
-            </CardContent>
-          </Card>
+          <div className="mt-6 grid gap-6 lg:grid-cols-12">
+            <div className="flex flex-col gap-6 lg:col-span-7">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Tren Peminjaman & Pengembalian</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ReportLoanTrendsChart
+                    data={data?.loanTrends}
+                    isLoading={isLoading}
+                  />
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Daftar Kategori</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ReportCategoriesBadges
+                    data={data?.categories}
+                    isLoading={isLoading}
+                  />
+                </CardContent>
+              </Card>
+            </div>
+
+            <Card className="lg:col-span-5">
+              <CardHeader>
+                <CardTitle>Daftar Buku Terpopuler</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ReportTopBooks data={data?.topBooks} isLoading={isLoading} />
+              </CardContent>
+            </Card>
+          </div>
         </PageSection>
       </Can>
     </Page>

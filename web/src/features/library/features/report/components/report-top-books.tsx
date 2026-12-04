@@ -1,4 +1,4 @@
-import {
+﻿import {
   Table,
   TableBody,
   TableCell,
@@ -21,10 +21,10 @@ function ReportTopBooks({
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead className="w-16">Rank</TableHead>
-          <TableHead>Book Title</TableHead>
-          <TableHead className="w-48">Popularity</TableHead>
-          <TableHead className="w-32 text-right">Total Loans</TableHead>
+          <TableHead className="w-12">No</TableHead>
+          <TableHead>Judul Buku</TableHead>
+          <TableHead className="w-24">Popularitas</TableHead>
+          <TableHead className="w-20 text-right">Dipinjam</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -40,7 +40,9 @@ function ReportTopBooks({
             return (
               <TableRow key={book.bookId}>
                 <TableCell className="font-medium">#{index + 1}</TableCell>
-                <TableCell className="font-medium">{book.title}</TableCell>
+                <TableCell className="max-w-[160px] truncate font-medium">
+                  {book.title}
+                </TableCell>
                 <TableCell>
                   <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
                     <div
