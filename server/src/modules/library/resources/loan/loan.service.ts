@@ -18,6 +18,8 @@ import { Member } from '../../entities/member.entity';
 import { LoanStatus } from '../../enums/loan-status.enum';
 import { CreateLoanDto } from './dto/create-loan.dto';
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
 @Injectable()
 export class LoanService extends ResourceService<Loan> {
   constructor(
@@ -49,6 +51,13 @@ export class LoanService extends ResourceService<Loan> {
       if (!member) throw new NotFoundException('Member not found.');
       if (!member.active) throw new MemberInactiveException();
 
+      // Cost = book price x days borrowed (at least 1 day). No price = free.
+      const days = Math.max(
+        1,
+        Math.ceil((dueAt.getTime() - borrowedAt.getTime()) / DAY_MS),
+      );
+      const cost = typeof book.price === 'number' ? book.price * days : null;
+
       book.stockAvailable -= 1;
       await manager.save(book);
 
@@ -57,6 +66,7 @@ export class LoanService extends ResourceService<Loan> {
         bookId: dto.bookId,
         borrowedAt,
         dueAt,
+        cost,
         status: LoanStatus.ACTIVE,
         handledBy,
       });

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { addDays } from 'date-fns';
@@ -17,12 +18,15 @@ import {
   FieldLabel,
 } from '@/components/ui/field';
 import { DatePickerSingle } from '@/components/shared/date-picker';
-import { BookCombobox } from '../../book/components/book-combobox';
+import {
+  BookCombobox,
+  type BookComboboxItem,
+} from '../../book/components/book-combobox';
 import { MemberCombobox } from '../../member/components/member-combobox';
 import { useBorrowLoan } from '../api/loan.mutation';
 import { loanSchema, type LoanValues } from '../schemas/loan.schema';
+import { formatRupiah } from '@/utils/currency';
 import { formatDate } from '@/utils/date';
-import { useState } from 'react';
 
 type LoanBorrowDialogProps = {
   open: boolean;
@@ -30,8 +34,13 @@ type LoanBorrowDialogProps = {
   hide: () => void;
 };
 
-function LoanBorrowDialog({ open, onOpenChange, hide }: LoanBorrowDialogProps) {
-  const [container, setContainer] = useState<HTMLElement | null>(null);
+function LoanBorrowDialog({
+  open,
+  onOpenChange,
+  hide,
+}: LoanBorrowDialogProps) {
+  const [book, setBook] = useState<BookComboboxItem | null>(null);
+  const [container, setContainer] = useState<HTMLDivElement | null>(null);
 
   const form = useForm<LoanValues>({
     resolver: yupResolver(loanSchema),
@@ -47,6 +56,7 @@ function LoanBorrowDialog({ open, onOpenChange, hide }: LoanBorrowDialogProps) {
     onSuccess() {
       hide();
       form.reset();
+      setBook(null);
     },
   });
 
@@ -60,7 +70,10 @@ function LoanBorrowDialog({ open, onOpenChange, hide }: LoanBorrowDialogProps) {
     <Dialog
       open={open}
       onOpenChange={(next) => {
-        if (!next) form.reset();
+        if (!next) {
+          form.reset();
+          setBook(null);
+        }
         onOpenChange(next);
       }}
     >
@@ -110,10 +123,22 @@ function LoanBorrowDialog({ open, onOpenChange, hide }: LoanBorrowDialogProps) {
                     id={field.name}
                     name={field.name}
                     placeholder="Select book"
-                    onValueChange={(book) => field.onChange(book?.id ?? '')}
+                    onValueChange={(selected) => {
+                      setBook(selected ?? null);
+                      field.onChange(selected?.id ?? '');
+                    }}
                     onBlur={field.onBlur}
                     invalid={fieldState.invalid}
                   />
+                  {book && (
+                    <p className="typo-caption text-muted-foreground">
+                      Price:{' '}
+                      {book.price ? `${formatRupiah(book.price)} / day` : 'Free'}
+                      {' · '}
+                      Fine:{' '}
+                      {book.finePrice ? formatRupiah(book.finePrice) : '—'}
+                    </p>
+                  )}
                   {fieldState.invalid && (
                     <FieldError errors={[fieldState.error]} />
                   )}

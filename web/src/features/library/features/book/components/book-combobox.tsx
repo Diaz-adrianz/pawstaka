@@ -6,7 +6,10 @@ import { BookApi } from '../api/book.api';
 import type { Book } from '../types/book.type';
 import type { ApiParams } from '@/lib/axios/api.type';
 
-type BookComboboxItem = Pick<Book, 'id' | 'title' | 'stockAvailable'>;
+type BookComboboxItem = Pick<
+  Book,
+  'id' | 'title' | 'stockAvailable' | 'price' | 'finePrice'
+>;
 
 const load = async (s: string, params?: ApiParams) => {
   const res = await BookApi.findMany({

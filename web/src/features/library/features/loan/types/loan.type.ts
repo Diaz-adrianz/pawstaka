@@ -15,5 +15,7 @@ export type Loan = {
   dueAt: string;
   returnedAt: string | null;
   status: 'active' | 'returned';
+  cost: number | null;
+  fineCharges: number | null;
   createdAt: string;
 };

@@ -44,6 +44,13 @@ export class Loan {
   @Column('varchar', { nullable: true })
   handledBy: string | null;
 
+  // Rental cost (IDR) calculated when borrowed. null = free.
+  @Column('int', { nullable: true })
+  cost: number | null;
+
+  @Column('int', { nullable: true })
+  fineCharges: number | null;
+
   @ManyToOne(() => Member, { onDelete: 'RESTRICT' })
   member: Member;
 
