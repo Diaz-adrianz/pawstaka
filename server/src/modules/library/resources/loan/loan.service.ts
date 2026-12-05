@@ -1,3 +1,4 @@
+
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectDataSource, InjectRepository } from '@nestjs/typeorm';
 import { DataSource, Repository } from 'typeorm';
@@ -70,9 +71,11 @@ export class LoanService extends ResourceService<Loan> {
         status: LoanStatus.ACTIVE,
         handledBy,
       });
+
       return manager.save(loan);
     });
   }
+
 
   async returnLoan(id: string) {
     return this.dataSource.transaction(async (manager) => {
@@ -88,10 +91,30 @@ export class LoanService extends ResourceService<Loan> {
         lock: { mode: 'pessimistic_write' },
       });
       if (!book) throw new NotFoundException('Book not found.');
-      if (book.stockAvailable >= book.stockTotal)
+      if (book.stockAvailable >= book.stockTotal) {
         throw new BookStockConflictException();
+      }
 
-      loan.returnedAt = new Date();
+      const returnedAt = new Date();
+      const dueDate = new Date(loan.dueAt).toISOString().slice(0, 10);
+
+      const returnedDate = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Jakarta',
+      }).format(returnedAt);
+
+      const dueDateMs = new Date(`${dueDate}T00:00:00.000Z`).getTime();
+      const returnedDateMs = new Date(
+        `${returnedDate}T00:00:00.000Z`,
+      ).getTime();
+
+      const lateDays = Math.max(
+        0,
+        Math.round((returnedDateMs - dueDateMs) / DAY_MS),
+      );
+
+      loan.returnedAt = returnedAt;
+      loan.fineCharges =
+        book.finePrice !== null ? lateDays * book.finePrice : null;
       loan.status = LoanStatus.RETURNED;
       book.stockAvailable += 1;
 
@@ -99,6 +122,7 @@ export class LoanService extends ResourceService<Loan> {
       return manager.save(loan);
     });
   }
+
 
   async findMany(rq: ResourceQuery) {
     return this.loanRepo.findAndCount({

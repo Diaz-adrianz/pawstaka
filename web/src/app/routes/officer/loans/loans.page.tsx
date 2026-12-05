@@ -1,3 +1,4 @@
+
 import { NumberingCell } from '@/components/shared/data-table';
 import {
   Page,
@@ -135,7 +136,13 @@ const LoansPage = () => {
                     cell: ({ row }) =>
                       row.original.returnedAt
                         ? formatDate(row.original.returnedAt, 'PP')
-                        : '—',
+                        : '-',
+                    enableSorting: false,
+                  },
+                  {
+                    accessorKey: 'fineCharges',
+                    header: 'Fine',
+                    cell: ({ row }) => formatPrice(row.original.fineCharges),
                     enableSorting: false,
                   },
                   {
