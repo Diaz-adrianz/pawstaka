@@ -8,6 +8,7 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
+import { NoAuth } from '../../../../common/decorators/no-auth.decorator';
 import { StoreService } from '../../../../infra/store/store.service';
 import { ResourceQueryDto } from '../../../../shared/dto/resource-query.dto';
 import { Permission } from '../../../access-control/decorators/permission.decorator';
@@ -33,6 +34,20 @@ export class BookController {
   findMany(@Query() query: ResourceQueryDto) {
     const rq = this.store.buildResourceQuery().addFromDto(query);
     return this.bookService.findMany(rq);
+  }
+
+  // Public endpoints for the landing page. They must be declared before
+  // the `:id` route, otherwise "popular" / "latest" are treated as an id.
+  @NoAuth()
+  @Get('popular')
+  findPopular() {
+    return this.bookService.findPopular();
+  }
+
+  @NoAuth()
+  @Get('latest')
+  findLatest() {
+    return this.bookService.findLatestAvailable();
   }
 
   @Permission('library:book:read')

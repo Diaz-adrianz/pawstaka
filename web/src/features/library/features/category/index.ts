@@ -1,6 +1,11 @@
 // api
 export { CategoryApi } from './api/category.api';
-export { categoryKeys, useCategories, useCategory } from './api/category.query';
+export {
+  categoryKeys,
+  useCategories,
+  useCategory,
+  usePopularCategories,
+} from './api/category.query';
 
 // components
 export {
@@ -24,4 +29,4 @@ export {
 export { useCategoryMutations } from './hooks/use-category-mutations';
 
 // types
-export { type Category } from './types/category.type';
+export { type Category, type PopularCategory } from './types/category.type';

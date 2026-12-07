@@ -8,6 +8,7 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
+import { NoAuth } from '../../../../common/decorators/no-auth.decorator';
 import { StoreService } from '../../../../infra/store/store.service';
 import { ResourceQueryDto } from '../../../../shared/dto/resource-query.dto';
 import { Permission } from '../../../access-control/decorators/permission.decorator';
@@ -33,6 +34,13 @@ export class CategoryController {
   findMany(@Query() query: ResourceQueryDto) {
     const rq = this.store.buildResourceQuery().addFromDto(query);
     return this.categoryService.findMany(rq);
+  }
+
+  // Public endpoint for the landing page. Must stay above the `:id` route.
+  @NoAuth()
+  @Get('popular')
+  findPopular() {
+    return this.categoryService.findPopular();
   }
 
   @Permission('library:category:read')

@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { randomUUID } from 'crypto';
-import { Repository } from 'typeorm';
+import { In, MoreThan, Repository } from 'typeorm';
 import { ResourceService } from '../../../../common/services/resource.service';
 import { DatabaseKeys } from '../../../../database/database-keys.constant';
 import { ResourceQuery } from '../../../../shared/classes/resource-query.class';
@@ -55,6 +55,45 @@ export class BookService extends ResourceService<Book> {
     return this.bookRepo.findOneOrFail({
       ...rq.toFindOptions(),
       relations: { category: true },
+    });
+  }
+
+  /** Books with the most loans (all time), each with its `loanCount`. */
+  async findPopular(limit = 5) {
+    const top = await this.loanRepo
+      .createQueryBuilder('loan')
+      .innerJoin('loan.book', 'book')
+      .select('book.id', 'bookId')
+      .addSelect('COUNT(loan.id)', 'loanCount')
+      .where('book.deletedAt IS NULL')
+      .groupBy('book.id')
+      .orderBy('COUNT(loan.id)', 'DESC')
+      .addOrderBy('book.id', 'ASC')
+      .limit(limit)
+      .getRawMany<{ bookId: string; loanCount: string }>();
+
+    if (!top.length) return [];
+
+    const books = await this.bookRepo.find({
+      where: { id: In(top.map((row) => row.bookId)) },
+      relations: { category: true },
+    });
+    const byId = new Map(books.map((book) => [book.id, book]));
+
+    return top.flatMap((row) => {
+      const book = byId.get(row.bookId);
+      if (!book) return [];
+      return [Object.assign(book, { loanCount: Number(row.loanCount) })];
+    });
+  }
+
+  /** Newest books that still have stock available. */
+  async findLatestAvailable(limit = 5) {
+    return this.bookRepo.find({
+      where: { stockAvailable: MoreThan(0) },
+      relations: { category: true },
+      order: { createdAt: 'DESC' },
+      take: limit,
     });
   }
 

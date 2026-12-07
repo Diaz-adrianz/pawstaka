@@ -1,3 +1,4 @@
+import { Footer } from '@/components/shared/footer';
 import {
   Header,
   HeaderLogo,
@@ -21,6 +22,7 @@ const HomeLayout = () => {
         }
       />
       <Outlet />
+      <Footer />
     </>
   );
 };
