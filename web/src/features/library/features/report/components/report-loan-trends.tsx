@@ -17,11 +17,11 @@ function formatShortDate(dateStr: string) {
 
 const chartConfig = {
   borrowed: {
-    label: 'Peminjaman (Borrowed)',
+    label: 'Loans',
     color: 'var(--chart-1)',
   },
   returned: {
-    label: 'Pengembalian (Returned)',
+    label: 'Returned',
     color: 'var(--chart-2)',
   },
 } satisfies ChartConfig;
@@ -50,7 +50,7 @@ function ReportLoanTrendsChart({
   }
 
   return (
-    <ChartContainer config={chartConfig} className="min-h-[240px] w-full">
+    <ChartContainer config={chartConfig} className="min-h-60 w-full">
       <LineChart
         accessibilityLayer
         data={data}

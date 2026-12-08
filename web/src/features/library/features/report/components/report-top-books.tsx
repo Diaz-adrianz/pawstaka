@@ -22,9 +22,9 @@ function ReportTopBooks({
       <TableHeader>
         <TableRow>
           <TableHead className="w-12">No</TableHead>
-          <TableHead>Judul Buku</TableHead>
-          <TableHead className="w-24">Popularitas</TableHead>
-          <TableHead className="w-20 text-right">Dipinjam</TableHead>
+          <TableHead>Title</TableHead>
+          <TableHead className="w-24">Popularity</TableHead>
+          <TableHead className="w-20 text-right">Loans</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -40,7 +40,7 @@ function ReportTopBooks({
             return (
               <TableRow key={book.bookId}>
                 <TableCell className="font-medium">#{index + 1}</TableCell>
-                <TableCell className="max-w-[160px] truncate font-medium">
+                <TableCell className="max-w-40 truncate font-medium">
                   {book.title}
                 </TableCell>
                 <TableCell>

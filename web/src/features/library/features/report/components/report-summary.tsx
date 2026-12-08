@@ -76,12 +76,12 @@ function ReportSummaryCards({
         const Icon = item.icon;
         return (
           <Card key={item.label}>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0">
               <CardTitle className="text-sm font-medium text-muted-foreground">
                 {item.label}
               </CardTitle>
               <Icon
-                className={`size-4 ${
+                className={`size-8 ${
                   item.highlightDanger
                     ? 'text-destructive'
                     : 'text-muted-foreground'
@@ -90,7 +90,7 @@ function ReportSummaryCards({
             </CardHeader>
             <CardContent>
               <p
-                className={`text-2xl font-semibold ${
+                className={`text-3xl font-semibold ${
                   item.highlightDanger ? 'text-destructive' : ''
                 }`}
               >

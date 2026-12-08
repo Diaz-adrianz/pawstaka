@@ -55,7 +55,7 @@ const OfficerPage = () => {
             <div className="flex flex-col gap-6 lg:col-span-7">
               <Card>
                 <CardHeader>
-                  <CardTitle>Tren Peminjaman & Pengembalian</CardTitle>
+                  <CardTitle>Loan & Returning Trends</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <ReportLoanTrendsChart
@@ -67,7 +67,7 @@ const OfficerPage = () => {
 
               <Card>
                 <CardHeader>
-                  <CardTitle>Daftar Kategori</CardTitle>
+                  <CardTitle>Popular Categories</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <ReportCategoriesBadges
@@ -80,7 +80,7 @@ const OfficerPage = () => {
 
             <Card className="lg:col-span-5">
               <CardHeader>
-                <CardTitle>Daftar Buku Terpopuler</CardTitle>
+                <CardTitle>Popular Books</CardTitle>
               </CardHeader>
               <CardContent>
                 <ReportTopBooks data={data?.topBooks} isLoading={isLoading} />
