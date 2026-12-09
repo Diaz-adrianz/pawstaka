@@ -13,7 +13,7 @@ function Footer() {
 
   return (
     <footer className="w-full border-t bg-background">
-      <div className="container flex flex-col gap-8 px-4 py-10 md:px-6 lg:px-8">
+      <div className="container mx-auto flex flex-col gap-8 px-4 py-10 md:px-6 lg:px-8">
         <div className="flex flex-wrap items-start justify-between gap-8">
           <div className="max-w-xs">
             <Link to="/" className="flex items-center gap-2">
