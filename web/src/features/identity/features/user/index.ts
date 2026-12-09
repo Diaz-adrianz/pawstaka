@@ -13,6 +13,7 @@ export { UserItem } from './components/user-item';
 export { UserInviteDialog } from './components/user-invite-dialog';
 export {
   UserCombobox,
+  UserComboboxSingle,
   type UserComboboxItem,
 } from './components/user-combobox';
 export {

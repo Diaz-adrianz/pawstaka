@@ -1,6 +1,8 @@
 import {
   AsyncCombobox,
+  AsyncComboboxSingle,
   type AsyncComboboxProps,
+  type AsyncComboboxSingleProps,
 } from '@/components/shared/async-combobox';
 import type { User } from '../types/user.type';
 import { UserApi } from '../api/user.api';
@@ -46,5 +48,28 @@ function UserCombobox({
   );
 }
 
-export { UserCombobox };
+function UserComboboxSingle({
+  ...props
+}: Omit<
+  AsyncComboboxSingleProps<UserComboboxItem>,
+  'queryKey' | 'loadItems' | 'getItemKey' | 'getItemLabel'
+>) {
+  return (
+    <AsyncComboboxSingle<UserComboboxItem>
+      queryKey={['users', 'options']}
+      loadItems={async (s) => {
+        const res = await UserApi.findMany({
+          ...(s && { search: `username:${s}` }),
+          limit: 10,
+        });
+        return res.data.data.items;
+      }}
+      getItemKey={(item) => item.id}
+      getItemLabel={(item) => item.username}
+      {...props}
+    />
+  );
+}
+
+export { UserCombobox, UserComboboxSingle };
 export type { UserComboboxItem };
