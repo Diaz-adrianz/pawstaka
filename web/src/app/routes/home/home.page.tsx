@@ -9,6 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import { ShineBorder } from '@/components/ui/shine-border';
 import { Skeleton } from '@/components/ui/skeleton';
 import { TypingAnimation } from '@/components/ui/typing-animation';
 import {
@@ -17,7 +18,7 @@ import {
   usePopularCategories,
   type Book,
 } from '@/features/library';
-// import authStore from '@/stores/auth.store';
+import authStore from '@/stores/auth.store';
 import { Link } from 'react-router-dom';
 
 const BOOK_GRID = 'grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5';
@@ -30,7 +31,7 @@ function SectionHeading({
   description: string;
 }) {
   return (
-    <div>
+    <div className="mb-8 text-center">
       <h2 className="typo-heading-lg">{title}</h2>
       <p className="typo-body-md text-muted-foreground">{description}</p>
     </div>
@@ -58,11 +59,8 @@ function BookTile({ book }: { book: Book & { loanCount?: number } }) {
         </CardDescription>
       </CardHeader>
       <CardContent className="flex h-full flex-wrap items-end gap-2">
-        {book.category?.name && (
-          <Badge variant="secondary">{book.category.name}</Badge>
-        )}
         {book.loanCount !== undefined && (
-          <Badge variant="outline">
+          <Badge variant="default">
             {book.loanCount} {book.loanCount === 1 ? 'borrower' : 'borrowers'}
           </Badge>
         )}
@@ -87,7 +85,7 @@ function BookSection({
   emptyText: string;
 }) {
   return (
-    <PageSection className="py-8">
+    <PageSection className="py-24">
       <SectionHeading title={title} description={description} />
       {isLoading ? (
         <div className={BOOK_GRID}>
@@ -111,7 +109,7 @@ function BookSection({
 }
 
 const HomePage = () => {
-  // const authenticated = authStore((s) => s.status) === 'authenticated';
+  const authenticated = authStore((s) => s.status) === 'authenticated';
 
   const popularBooks = usePopularBooks(),
     latestBooks = useLatestBooks(),
@@ -143,11 +141,11 @@ const HomePage = () => {
           <Button size="lg" asChild>
             <Link to="/catalog">Browse catalog</Link>
           </Button>
-          {/* {authenticated && (
-                <Button size="lg" variant="outline" asChild>
-                  <Link to="/loans">My loans</Link>
-                </Button>
-              )} */}
+          {authenticated && (
+            <Button size="lg" variant="outline" asChild>
+              <Link to="/loans">My loans</Link>
+            </Button>
+          )}
         </div>
       </PageSection>
 
@@ -172,7 +170,7 @@ const HomePage = () => {
       />
 
       {/* Popular categories */}
-      <PageSection className="py-8">
+      <PageSection className="py-24">
         <SectionHeading
           title="Popular categories"
           description="Find your next read by what readers love to borrow."
@@ -209,14 +207,28 @@ const HomePage = () => {
       </PageSection>
 
       {/* CTA */}
-      <PageSection className="items-center gap-2 py-16 text-center">
-        <h2 className="typo-heading-lg">Ready to find your next read?</h2>
-        <p className="mb-4 max-w-md typo-body-md text-muted-foreground">
-          Browse the full collection and borrow your favorite books.
-        </p>
-        <Button size="lg" asChild>
-          <Link to="/catalog">Browse catalog</Link>
-        </Button>
+      <PageSection className="gap-2 py-16 text-center">
+        <Card className="relative overflow-hidden py-16">
+          <ShineBorder
+            shineColor={[
+              'oklch(0.71 0.1 111.99)',
+              'oklch(0.82 0.12 120)',
+              'oklch(0.88 0.1 100)',
+            ]}
+            borderWidth={12}
+          />
+          <CardContent className="flex-col items-center">
+            <h2 className="mb-1 typo-heading-lg">
+              Ready to find your next read?
+            </h2>
+            <p className="mb-4 typo-body-md text-muted-foreground">
+              Browse the full collection and borrow your favorite books.
+            </p>
+            <Button size="lg" asChild>
+              <Link to="/catalog">Browse catalog</Link>
+            </Button>
+          </CardContent>
+        </Card>
       </PageSection>
     </Page>
   );
