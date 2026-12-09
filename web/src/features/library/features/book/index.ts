@@ -1,6 +1,12 @@
 // api
 export { BookApi } from './api/book.api';
-export { bookKeys, useBook, useBooks } from './api/book.query';
+export {
+  bookKeys,
+  useBook,
+  useBooks,
+  useLatestBooks,
+  usePopularBooks,
+} from './api/book.query';
 export {
   useArchiveBook,
   useCreateBook,
@@ -38,4 +44,4 @@ export { BookCard } from './components/book-card';
 export { useBookMutations } from './hooks/use-book-mutations';
 
 // types
-export { type Book } from './types/book.type';
+export { type Book, type PopularBook } from './types/book.type';

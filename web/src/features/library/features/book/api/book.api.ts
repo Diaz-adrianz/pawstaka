@@ -4,7 +4,12 @@ import type {
   ApiParams,
   ApiResponse,
 } from '@/lib/axios/api.type';
-import type { Book, CreateData, UpdateData } from '../types/book.type';
+import type {
+  Book,
+  CreateData,
+  PopularBook,
+  UpdateData,
+} from '../types/book.type';
 
 const PRE = '/library/books/';
 
@@ -12,6 +17,9 @@ export const BookApi = {
   findMany: (params: ApiParams) =>
     apiClient.get<ApiPaginatedResponse<Book>>(PRE, { params }),
   findOne: (id: string) => apiClient.get<ApiResponse<Book>>(PRE + id),
+  findPopular: () =>
+    apiClient.get<ApiResponse<PopularBook[]>>(PRE + 'popular'),
+  findLatest: () => apiClient.get<ApiResponse<Book[]>>(PRE + 'latest'),
   create: (data: CreateData) => apiClient.post<ApiResponse>(PRE, data),
   update: (id: string, data: UpdateData) =>
     apiClient.patch<ApiResponse>(PRE + id, data),

@@ -1,3 +1,4 @@
+
 import { NumberingCell } from '@/components/shared/data-table';
 import {
   Page,
@@ -20,6 +21,7 @@ import {
 import { useDialogState } from '@/hooks/use-dialog';
 import { usePortalBase } from '@/hooks/use-portal-base';
 import { useResourceQuery } from '@/lib/resource-query/hooks/use-resource-query';
+import { formatPrice } from '@/utils/currency';
 import { formatDate } from '@/utils/date';
 import { Can } from '@casl/react';
 import { RiAddLine } from '@remixicon/react';
@@ -134,7 +136,19 @@ const LoansPage = () => {
                     cell: ({ row }) =>
                       row.original.returnedAt
                         ? formatDate(row.original.returnedAt, 'PP')
-                        : '—',
+                        : '-',
+                    enableSorting: false,
+                  },
+                  {
+                    accessorKey: 'fineCharges',
+                    header: 'Fine',
+                    cell: ({ row }) => formatPrice(row.original.fineCharges),
+                    enableSorting: false,
+                  },
+                  {
+                    accessorKey: 'cost',
+                    header: 'Cost',
+                    cell: ({ row }) => formatPrice(row.original.cost),
                     enableSorting: false,
                   },
                   {

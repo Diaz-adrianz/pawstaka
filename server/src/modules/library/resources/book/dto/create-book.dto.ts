@@ -87,4 +87,14 @@ export class CreateBookDto {
   @IsInt()
   @Min(0)
   stockTotal: number;
+
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  price?: number | null;
+
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  finePrice?: number | null;
 }
