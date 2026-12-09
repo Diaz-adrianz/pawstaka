@@ -7,6 +7,7 @@ export const categoryKeys = {
   lists: () => [...categoryKeys.all, 'list'] as const,
   list: (params: ApiParams) => [...categoryKeys.lists(), params] as const,
   detail: (id: string) => [...categoryKeys.all, 'detail', id] as const,
+  popular: () => [...categoryKeys.all, 'popular'] as const,
 };
 
 export function useCategories(
@@ -30,5 +31,13 @@ export function useCategory(
     queryFn: () => CategoryApi.findOne(id),
     select: (d) => d.data.data,
     enabled: !!id && enabled,
+  });
+}
+
+export function usePopularCategories() {
+  return useQuery({
+    queryKey: categoryKeys.popular(),
+    queryFn: () => CategoryApi.findPopular(),
+    select: (d) => d.data.data,
   });
 }

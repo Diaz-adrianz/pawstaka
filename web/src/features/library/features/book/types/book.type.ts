@@ -26,6 +26,8 @@ export type Book = {
   updatedAt: string;
 };
 
+export type PopularBook = Book & { loanCount: number };
+
 // api
 export type CreateData = {
   title: string;
