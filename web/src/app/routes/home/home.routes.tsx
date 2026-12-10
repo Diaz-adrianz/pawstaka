@@ -73,11 +73,7 @@ const homeRoutes: RouteObject[] = [
   },
   {
     path: 'catalog',
-    element: (
-      <AuthRoute>
-        <CatalogPage />
-      </AuthRoute>
-    ),
+    element: <CatalogPage />,
   },
   {
     path: 'loans',

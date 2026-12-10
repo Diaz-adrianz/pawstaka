@@ -44,3 +44,65 @@
 - [ ] Video demonstrasi
 - [ ] Akun demo melalui LMS privat
 
+# Persyaratan Aplikasi
+
+- Aplikasi full-stack dengan backend dan database
+- Minimal 2 role pengguna
+- Minimal 3 modul CRUD utama
+- Minimal 5 tabel database relasional
+- Login, logout dan dashboard
+- Pencarian dan filter data
+- Desain responsif
+- Proses bisnis sesuai proyek
+
+# Teknologi Pengembangan
+
+- HTML5, CSS3 dan JavaScript
+- Bootstrap atau Tailwind CSS diperbolehkan
+- Laravel, Express, Django atau FastAPI
+- MySQL, MariaDB atau PostgreSQL
+- Git dan GitHub
+- Docker dan Docker Compose
+- VPS Linux, domain dan HTTPS
+
+# Keamanan Aplikasi
+
+- Password disimpan menggunakan hashing aman
+- Validasi input di backend
+- Pemeriksaan hak akses pada server
+- Query menggunakan ORM atau parameterized queries
+- Rahasia tidak disimpan dalam repository
+- Upload file harus divalidasi
+- Data pribadi nyata tidak boleh digunakan
+- Pembayaran hanya berbentuk simulasi
+
+# Ketentuan Kelompok
+
+- Setiap anggota harus berkontribusi
+- Seluruh pekerjaan menggunakan GitHub
+- Commit harus mencerminkan pekerjaan
+- Semua anggota memahami aplikasi
+- Library dan AI boleh digunakan secara bertanggung jawab
+- Penguasaan individu diuji saat presentasi
+
+# Docker
+
+- Membuat Dockerfile
+- Membuat compose.yaml
+- Container aplikasi dan database berjalan
+- Menggunakan volume persisten
+- Konfigurasi environment dan secrets
+- Restart policy tersedia
+- Docker logs dapat diperiksa
+- Proses build dan start didokumentasikan
+
+# VPS dan Domain
+
+- Deployment di VPS Linux
+- Domain atau subdomain unik per kelompok
+- Konfigurasi DNS yang benar
+- Reverse proxy menggunakan Caddy atau Nginx
+- HTTPS dan sertifikat TLS valid
+- Database tidak diekspos ke internet
+- Akses server mengikuti arahan administrator
+

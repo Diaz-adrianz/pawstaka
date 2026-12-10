@@ -10,8 +10,10 @@ import {
 } from '@/features/library';
 import { useDialogState } from '@/hooks/use-dialog';
 import { useResourceQuery } from '@/lib/resource-query/hooks/use-resource-query';
+import { useSeo } from '@/lib/seo/use-seo';
 
 const CatalogPage = () => {
+  useSeo('catalog');
   const detailDialog = useDialogState<BookDialogPayload>();
 
   const query = useResourceQuery({

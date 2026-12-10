@@ -18,6 +18,7 @@ import {
   usePopularCategories,
   type Book,
 } from '@/features/library';
+import { useSeo } from '@/lib/seo/use-seo';
 import authStore from '@/stores/auth.store';
 import { Link } from 'react-router-dom';
 
@@ -109,6 +110,7 @@ function BookSection({
 }
 
 const HomePage = () => {
+  useSeo('home');
   const authenticated = authStore((s) => s.status) === 'authenticated';
 
   const popularBooks = usePopularBooks(),
