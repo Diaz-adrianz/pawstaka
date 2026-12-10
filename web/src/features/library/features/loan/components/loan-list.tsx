@@ -13,6 +13,7 @@ import type { ConditionMap } from '@/lib/resource-query/resource-query.type';
 import { useResourceQuery } from '@/lib/resource-query/hooks/use-resource-query';
 import { useLoans } from '../api/loan.query';
 import type { Loan } from '../types/loan.type';
+import { SearchInput } from '@/components/shared/search-input';
 
 type LoanListContextProps = {
   query: ReturnType<typeof useResourceQuery>;
@@ -57,6 +58,25 @@ function LoanList({
     >
       {children}
     </LoanListContext.Provider>
+  );
+}
+
+function LoanListSearchFilter() {
+  const { isLoading, data, query } = useLoanList();
+
+  return (
+    <SearchInput
+      isLoading={isLoading}
+      resultsCount={data?.totalItems}
+      onChange={(value) =>
+        query.set(
+          'search',
+          value
+            ? { 'member.name': value, 'book.title': value, 'book.isbn': value }
+            : undefined
+        )
+      }
+    />
   );
 }
 
@@ -113,4 +133,4 @@ function LoanListTable({
   );
 }
 
-export { LoanList, LoanListTable };
+export { LoanList, LoanListSearchFilter, LoanListTable };

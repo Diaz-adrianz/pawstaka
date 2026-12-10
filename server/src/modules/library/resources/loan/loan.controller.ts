@@ -29,7 +29,14 @@ export class LoanController {
   @Permission('library:loan:read')
   @Get()
   findMany(@Query() query: ResourceQueryDto) {
-    const rq = this.store.buildResourceQuery().addFromDto(query);
+    const rq = this.store
+      .buildResourceQuery()
+      .addFromDto(query, 'and', [
+        'member.userId',
+        'member.name',
+        'book.title',
+        'book.isbn',
+      ]);
     return this.loanService.findMany(rq);
   }
 

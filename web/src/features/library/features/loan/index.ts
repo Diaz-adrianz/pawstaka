@@ -4,7 +4,11 @@ export { loanKeys, useLoan, useLoans } from './api/loan.query';
 export { useBorrowLoan, useReturnLoan } from './api/loan.mutation';
 
 // components
-export { LoanList, LoanListTable } from './components/loan-list';
+export {
+  LoanList,
+  LoanListSearchFilter,
+  LoanListTable,
+} from './components/loan-list';
 export { LoanActions } from './components/loan-actions';
 export { LoanBorrowDialog } from './components/loan-borrow-dialog';
 export { LoanStatusBadge } from './components/loan-status-badge';

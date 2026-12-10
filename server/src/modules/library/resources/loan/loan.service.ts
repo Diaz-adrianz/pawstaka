@@ -1,4 +1,3 @@
-
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectDataSource, InjectRepository } from '@nestjs/typeorm';
 import { DataSource, Repository } from 'typeorm';
@@ -76,7 +75,6 @@ export class LoanService extends ResourceService<Loan> {
     });
   }
 
-
   async returnLoan(id: string) {
     return this.dataSource.transaction(async (manager) => {
       const loan = await manager.findOne(Loan, {
@@ -123,11 +121,26 @@ export class LoanService extends ResourceService<Loan> {
     });
   }
 
-
   async findMany(rq: ResourceQuery) {
     return this.loanRepo.findAndCount({
       ...rq.toFindOptions(),
       relations: { member: true, book: true },
+      select: {
+        ...this.select([
+          'id',
+          'borrowedAt',
+          'dueAt',
+          'returnedAt',
+          'status',
+          'handledBy',
+          'cost',
+          'fineCharges',
+          'createdAt',
+          'updatedAt',
+        ]),
+        member: { id: true, name: true, code: true },
+        book: { id: true, title: true },
+      },
     });
   }
 
@@ -135,6 +148,11 @@ export class LoanService extends ResourceService<Loan> {
     return this.loanRepo.findOneOrFail({
       ...rq.toFindOptions(),
       relations: { member: true, book: true },
+      select: {
+        ...this.select('*'),
+        member: { id: true, name: true, code: true },
+        book: { id: true, title: true },
+      },
     });
   }
 }

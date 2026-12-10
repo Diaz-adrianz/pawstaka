@@ -1,4 +1,3 @@
-
 import { NumberingCell } from '@/components/shared/data-table';
 import {
   Page,
@@ -13,6 +12,7 @@ import {
   LoanActions,
   LoanBorrowDialog,
   LoanList,
+  LoanListSearchFilter,
   LoanListTable,
   LoanStatusBadge,
   getToday,
@@ -87,7 +87,10 @@ const LoansPage = () => {
         <Card>
           <CardContent>
             <LoanList query={query}>
-              <div className="mb-8">
+              <div className="mb-8 flex flex-wrap gap-2">
+                <div className="grow">
+                  <LoanListSearchFilter />
+                </div>
                 <Tabs value={tab} onValueChange={selectTab}>
                   <TabsList>
                     <TabsTrigger value="all">All</TabsTrigger>
