@@ -22,7 +22,7 @@ import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { LoadingOverlay } from '@/components/shared/loading';
 import { NotFoundResourceEmpty } from '@/components/shared/not-found-empty';
-import { UserComboboxSingle, useUser } from '@/features/identity/features/user';
+import { UserComboboxSingle, useUser } from '@/features/identity';
 import { useCreateMember, useUpdateMember } from '../api/member.mutation';
 import { useMember } from '../api/member.query';
 import { memberSchema, type MemberValues } from '../schemas/member.schema';
@@ -115,7 +115,7 @@ function MemberFormDialog({
       return toast.promise(
         updateApi.mutateAsync({
           id: payload.id,
-          values: {
+          data: {
             ...values,
             userId,
           },

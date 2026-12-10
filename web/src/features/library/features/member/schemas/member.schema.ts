@@ -1,5 +1,5 @@
 import * as y from 'yup';
-import type { UserComboboxItem } from '@/features/identity/features/user';
+import type { UserComboboxItem } from '@/features/identity';
 
 const memberSchema = y.object({
   code: y.string().trim().optional(),
