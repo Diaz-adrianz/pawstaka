@@ -27,19 +27,20 @@
 
 - [ ] Proposal proyek
 - [ ] Use case diagram dan ERD
-- [ ] Frontend responsif
-- [ ] Backend dan database
-- [ ] Login dan hak akses
-- [ ] Minimal 3 modul CRUD
-- [ ] Proses bisnis utama
-- [ ] Dockerfile dan Docker Compose
-- [ ] Persistensi data
-- [ ] Aplikasi online di VPS
-- [ ] Domain/subdomain aktif
-- [ ] HTTPS valid
+- [x] Frontend responsif
+- [x] Backend dan database
+- [x] Login dan hak akses
+- [x] Minimal 3 modul CRUD
+- [x] Proses bisnis utama
+- [x] Dockerfile dan Docker Compose
+- [x] Persistensi data
+- [x] Aplikasi online di VPS
+- [x] Domain/subdomain aktif
+- [x] HTTPS valid
 - [ ] Pengujian dan dokumentasi
-- [ ] Repository GitHub
+- [x] Repository GitHub
 - [ ] Laporan akhir PDF
 - [ ] Slide presentasi
 - [ ] Video demonstrasi
 - [ ] Akun demo melalui LMS privat
+
