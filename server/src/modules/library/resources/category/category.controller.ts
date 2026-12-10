@@ -29,7 +29,7 @@ export class CategoryController {
     return this.categoryService.create(dto);
   }
 
-  @Permission('library:category:read')
+  @NoAuth()
   @Get()
   findMany(@Query() query: ResourceQueryDto) {
     const rq = this.store.buildResourceQuery().addFromDto(query);
@@ -43,7 +43,7 @@ export class CategoryController {
     return this.categoryService.findPopular();
   }
 
-  @Permission('library:category:read')
+  @NoAuth()
   @Get(':id')
   findOne(@Param('id') id: string) {
     const rq = this.store.buildResourceQuery().add([['id', 'eq', id]]);

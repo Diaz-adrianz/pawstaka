@@ -425,15 +425,6 @@ export const PermissionsData: {
         roles: [{ name: RolesData.SUPERADMIN }, { name: RolesData.OFFICER }],
       },
       {
-        description: 'Read category',
-        permission: 'category:read',
-        roles: [
-          { name: RolesData.SUPERADMIN },
-          { name: RolesData.OFFICER },
-          { name: RolesData.MEMBER },
-        ],
-      },
-      {
         description: 'Update category',
         permission: 'category:update',
         roles: [{ name: RolesData.SUPERADMIN }, { name: RolesData.OFFICER }],
@@ -459,15 +450,6 @@ export const PermissionsData: {
         description: 'Create book',
         permission: 'book:create',
         roles: [{ name: RolesData.SUPERADMIN }, { name: RolesData.OFFICER }],
-      },
-      {
-        description: 'Read book',
-        permission: 'book:read',
-        roles: [
-          { name: RolesData.SUPERADMIN },
-          { name: RolesData.OFFICER },
-          { name: RolesData.MEMBER },
-        ],
       },
       {
         description: 'Update book',

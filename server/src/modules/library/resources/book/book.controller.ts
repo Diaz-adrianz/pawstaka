@@ -29,7 +29,7 @@ export class BookController {
     return this.bookService.create(dto);
   }
 
-  @Permission('library:book:read')
+  @NoAuth()
   @Get()
   findMany(@Query() query: ResourceQueryDto) {
     const rq = this.store.buildResourceQuery().addFromDto(query);
@@ -50,7 +50,7 @@ export class BookController {
     return this.bookService.findLatestAvailable();
   }
 
-  @Permission('library:book:read')
+  @NoAuth()
   @Get(':id')
   findOne(@Param('id') id: string) {
     const rq = this.store.buildResourceQuery().add([['id', 'eq', id]]);
