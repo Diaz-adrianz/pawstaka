@@ -1,9 +1,10 @@
-import { Injectable } from '@nestjs/common';
+﻿import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { DatabaseKeys } from '../../../../database/database-keys.constant';
 import { ReportRangeException } from '../../classes/exceptions/library.exception';
 import { Book } from '../../entities/book.entity';
+import { Category } from '../../entities/category.entity';
 import { Loan } from '../../entities/loan.entity';
 import { Member } from '../../entities/member.entity';
 import { LoanStatus } from '../../enums/loan-status.enum';
@@ -25,6 +26,8 @@ export class ReportService {
     private memberRepo: Repository<Member>,
     @InjectRepository(Loan, DatabaseKeys.DEFAULT)
     private loanRepo: Repository<Loan>,
+    @InjectRepository(Category, DatabaseKeys.DEFAULT)
+    private categoryRepo: Repository<Category>,
   ) {}
 
   async summary(query: ReportQueryDto) {
@@ -82,16 +85,59 @@ export class ReportService {
       .orderBy('COUNT(loan.id)', 'DESC')
       .limit(5);
 
+    const categoriesQb = this.categoryRepo
+      .createQueryBuilder('category')
+      .leftJoin(
+        'category.books',
+        'book',
+        'book.deletedAt IS NULL',
+      )
+      .select('category.id', 'categoryId')
+      .addSelect('category.name', 'name')
+      .addSelect('COUNT(book.id)', 'totalBooks')
+      .where('category.deletedAt IS NULL')
+      .groupBy('category.id')
+      .addGroupBy('category.name')
+      .orderBy('COUNT(book.id)', 'DESC')
+      .addOrderBy('category.name', 'ASC');
+
+    const borrowedTrendQb = this.loanRepo
+      .createQueryBuilder('loan')
+      .select("TO_CHAR(DATE(loan.borrowedAt), 'YYYY-MM-DD')", 'date')
+      .addSelect('COUNT(loan.id)', 'total')
+      .groupBy('DATE(loan.borrowedAt)')
+      .orderBy('DATE(loan.borrowedAt)', 'ASC');
+
+    const returnedTrendQb = this.loanRepo
+      .createQueryBuilder('loan')
+      .select("TO_CHAR(DATE(loan.returnedAt), 'YYYY-MM-DD')", 'date')
+      .addSelect('COUNT(loan.id)', 'total')
+      .where('loan.returnedAt IS NOT NULL')
+      .groupBy('DATE(loan.returnedAt)')
+      .orderBy('DATE(loan.returnedAt)', 'ASC');
+
     if (query.from) {
       loansQb.andWhere('loan.borrowedAt >= :from', { from: query.from });
       topBooksQb.andWhere('loan.borrowedAt >= :from', { from: query.from });
+      borrowedTrendQb.andWhere('loan.borrowedAt >= :from', { from: query.from });
+      returnedTrendQb.andWhere('loan.returnedAt >= :from', { from: query.from });
     }
     if (query.to) {
       loansQb.andWhere('loan.borrowedAt <= :to', { to: query.to });
       topBooksQb.andWhere('loan.borrowedAt <= :to', { to: query.to });
+      borrowedTrendQb.andWhere('loan.borrowedAt <= :to', { to: query.to });
+      returnedTrendQb.andWhere('loan.returnedAt <= :to', { to: query.to });
     }
 
-    const [books, members, loans, topBooks] = await Promise.all([
+    const [
+      books,
+      members,
+      loans,
+      topBooks,
+      categories,
+      borrowedRows,
+      returnedRows,
+    ] = await Promise.all([
       booksQb.getRawOne<{
         totalTitles: string;
         totalStock: string;
@@ -100,7 +146,44 @@ export class ReportService {
       membersQb.getRawOne<{ total: string; active: string }>(),
       loansQb.getRawOne<CountRow>(),
       topBooksQb.getRawMany<{ bookId: string; title: string; total: string }>(),
+      categoriesQb.getRawMany<{
+        categoryId: string;
+        name: string;
+        totalBooks: string;
+      }>(),
+      borrowedTrendQb.getRawMany<{ date: string; total: string }>(),
+      returnedTrendQb.getRawMany<{ date: string; total: string }>(),
     ]);
+
+    const trendMap = new Map<
+      string,
+      { date: string; borrowed: number; returned: number }
+    >();
+
+    for (const row of borrowedRows) {
+      trendMap.set(row.date, {
+        date: row.date,
+        borrowed: Number(row.total),
+        returned: 0,
+      });
+    }
+
+    for (const row of returnedRows) {
+      const existing = trendMap.get(row.date);
+      if (existing) {
+        existing.returned = Number(row.total);
+      } else {
+        trendMap.set(row.date, {
+          date: row.date,
+          borrowed: 0,
+          returned: Number(row.total),
+        });
+      }
+    }
+
+    const loanTrends = Array.from(trendMap.values()).sort((a, b) =>
+      a.date.localeCompare(b.date),
+    );
 
     return {
       books: {
@@ -123,6 +206,12 @@ export class ReportService {
         title: row.title,
         total: Number(row.total),
       })),
+      categories: categories.map((row) => ({
+        categoryId: row.categoryId,
+        name: row.name,
+        totalBooks: Number(row.totalBooks),
+      })),
+      loanTrends,
     };
   }
 }
