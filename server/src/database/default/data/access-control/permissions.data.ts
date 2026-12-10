@@ -184,10 +184,7 @@ export const PermissionsData: {
         permission: 'user:read',
         roles: [
           { name: RolesData.SUPERADMIN },
-          {
-            name: RolesData.OFFICER,
-            condition: { id: { eq: '{{actor.id}}' } },
-          },
+          { name: RolesData.OFFICER },
           {
             name: RolesData.MEMBER,
             condition: { id: { eq: '{{actor.id}}' } },

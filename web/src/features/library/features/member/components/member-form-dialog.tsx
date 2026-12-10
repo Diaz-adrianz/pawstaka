@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { toast } from 'sonner';
@@ -21,9 +22,20 @@ import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { LoadingOverlay } from '@/components/shared/loading';
 import { NotFoundResourceEmpty } from '@/components/shared/not-found-empty';
+import { UserComboboxSingle, useUser } from '@/features/identity';
 import { useCreateMember, useUpdateMember } from '../api/member.mutation';
 import { useMember } from '../api/member.query';
 import { memberSchema, type MemberValues } from '../schemas/member.schema';
+
+function generateMemberCode(): string {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  const randomDigits = Math.floor(1000 + Math.random() * 9000);
+
+  return `MBR-${year}${month}${day}-${randomDigits}`;
+}
 
 type MemberFormDialogPayload = { id: string };
 
@@ -40,21 +52,26 @@ function MemberFormDialog({
   hide,
   payload,
 }: MemberFormDialogProps) {
+  const [container, setContainer] = useState<HTMLElement | null>(null);
   const editing = !!payload;
 
   const { data, isLoading } = useMember(payload?.id ?? '', {
     enabled: editing && open,
   });
 
+  const { data: linkedUser } = useUser(data?.userId ?? '', {
+    enabled: editing && open && !!data?.userId,
+  });
+
   const form = useForm<MemberValues>({
     resolver: yupResolver(memberSchema),
     mode: 'onChange',
     defaultValues: {
-      code: '',
       name: '',
       email: '',
       phone: '',
       address: '',
+      user: null,
       active: true,
     },
     values: data
@@ -64,6 +81,14 @@ function MemberFormDialog({
           email: data.email ?? '',
           phone: data.phone ?? '',
           address: data.address ?? '',
+          user:
+            data.userId && linkedUser?.id === data.userId
+              ? {
+                  id: linkedUser.id,
+                  username: linkedUser.username,
+                  avatarUrl: linkedUser.avatarUrl,
+                }
+              : null,
           active: data.active,
         }
       : undefined,
@@ -83,16 +108,37 @@ function MemberFormDialog({
     },
   });
 
-  const save = (values: MemberValues) =>
-    payload
-      ? toast.promise(updateApi.mutateAsync({ id: payload.id, values }), {
+  const save = ({ user, code: _code, ...values }: MemberValues) => {
+    const userId = user?.id ?? null;
+
+    if (payload) {
+      return toast.promise(
+        updateApi.mutateAsync({
+          id: payload.id,
+          data: {
+            ...values,
+            userId,
+          },
+        }),
+        {
           loading: 'Updating member...',
           success: 'Member updated',
-        })
-      : toast.promise(createApi.mutateAsync(values), {
-          loading: 'Creating member...',
-          success: 'Member created',
-        });
+        }
+      );
+    }
+
+    return toast.promise(
+      createApi.mutateAsync({
+        ...values,
+        code: generateMemberCode(),
+        userId,
+      }),
+      {
+        loading: 'Creating member...',
+        success: 'Member created',
+      }
+    );
+  };
 
   return (
     <Dialog
@@ -102,7 +148,7 @@ function MemberFormDialog({
         onOpenChange(next);
       }}
     >
-      <DialogContent>
+      <DialogContent ref={setContainer}>
         {isLoading && <LoadingOverlay />}
 
         <DialogHeader>
@@ -121,31 +167,38 @@ function MemberFormDialog({
               className="-mx-4 no-scrollbar max-h-[80vh] overflow-y-auto px-4 pb-2"
             >
               <FieldGroup>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <Field data-invalid={!!form.formState.errors.code}>
-                    <FieldLabel htmlFor="code">Code</FieldLabel>
-                    <Input
-                      id="code"
-                      aria-invalid={!!form.formState.errors.code}
-                      {...form.register('code')}
-                    />
-                    {form.formState.errors.code && (
-                      <FieldError errors={[form.formState.errors.code]} />
-                    )}
-                  </Field>
+                <Field data-invalid={!!form.formState.errors.name}>
+                  <FieldLabel htmlFor="name">Name</FieldLabel>
+                  <Input
+                    id="name"
+                    aria-invalid={!!form.formState.errors.name}
+                    {...form.register('name')}
+                  />
+                  {form.formState.errors.name && (
+                    <FieldError errors={[form.formState.errors.name]} />
+                  )}
+                </Field>
 
-                  <Field data-invalid={!!form.formState.errors.name}>
-                    <FieldLabel htmlFor="name">Name</FieldLabel>
-                    <Input
-                      id="name"
-                      aria-invalid={!!form.formState.errors.name}
-                      {...form.register('name')}
-                    />
-                    {form.formState.errors.name && (
-                      <FieldError errors={[form.formState.errors.name]} />
-                    )}
-                  </Field>
-                </div>
+                <Controller
+                  name="user"
+                  control={form.control}
+                  render={({ field, fieldState }) => (
+                    <Field data-invalid={fieldState.invalid}>
+                      <FieldLabel htmlFor={field.name}>User</FieldLabel>
+                      <UserComboboxSingle
+                        container={container}
+                        id={field.name}
+                        value={field.value ?? null}
+                        onValueChange={field.onChange}
+                        invalid={fieldState.invalid}
+                        onBlur={field.onBlur}
+                      />
+                      {fieldState.invalid && (
+                        <FieldError errors={[fieldState.error]} />
+                      )}
+                    </Field>
+                  )}
+                />
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Field data-invalid={!!form.formState.errors.email}>

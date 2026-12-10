@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { MemberApi } from './member.api';
 import { memberKeys } from './member.query';
-import type { MemberValues } from '../schemas/member.schema';
+import type { UpdateData } from '../types/member.type';
 
 export function useCreateMember({
   onSuccess,
@@ -21,8 +21,8 @@ export function useUpdateMember({
 }: { onSuccess?: () => void } = {}) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, values }: { id: string; values: MemberValues }) =>
-      MemberApi.update(id, values),
+    mutationFn: ({ id, data }: { id: string; data: UpdateData }) =>
+      MemberApi.update(id, data),
     onSuccess: (_, { id }) => {
       qc.invalidateQueries({ queryKey: memberKeys.detail(id) });
       qc.invalidateQueries({ queryKey: memberKeys.lists() });

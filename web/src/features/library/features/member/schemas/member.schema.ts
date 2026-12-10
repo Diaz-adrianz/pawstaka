@@ -1,7 +1,8 @@
 import * as y from 'yup';
+import type { UserComboboxItem } from '@/features/identity';
 
 const memberSchema = y.object({
-  code: y.string().trim().required('Code is required'),
+  code: y.string().trim().optional(),
   name: y.string().trim().required('Name is required'),
   email: y
     .string()
@@ -11,6 +12,7 @@ const memberSchema = y.object({
     .optional(),
   phone: y.string().optional(),
   address: y.string().optional(),
+  user: y.mixed<UserComboboxItem>().nullable().optional(),
   active: y.boolean().required(),
 });
 

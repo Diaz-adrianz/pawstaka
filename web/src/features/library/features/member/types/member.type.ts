@@ -10,3 +10,24 @@ export type Member = {
   createdAt: string;
   updatedAt: string;
 };
+
+// api
+export type CreateData = {
+  code: string;
+  name: string;
+  email?: string | null;
+  phone?: string | null;
+  address?: string | null;
+  userId?: string | null;
+  active?: boolean;
+};
+
+export type UpdateData = {
+  code?: string;
+  name?: string;
+  email?: string | null;
+  phone?: string | null;
+  address?: string | null;
+  userId?: string | null;
+  active?: boolean;
+};
