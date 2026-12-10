@@ -77,18 +77,18 @@ function ReportLoanTrendsChart({
         <ChartLegend content={<ChartLegendContent />} />
         <Line
           dataKey="borrowed"
-          type="monotone"
+          type="natural"
           stroke="var(--color-borrowed)"
           strokeWidth={2}
-          dot={{ fill: 'var(--color-borrowed)', r: 3.5 }}
+          dot={false}
           activeDot={{ r: 5 }}
         />
         <Line
           dataKey="returned"
-          type="monotone"
+          type="natural"
           stroke="var(--color-returned)"
           strokeWidth={2}
-          dot={{ fill: 'var(--color-returned)', r: 3.5 }}
+          dot={false}
           activeDot={{ r: 5 }}
         />
       </LineChart>
