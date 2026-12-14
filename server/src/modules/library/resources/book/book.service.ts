@@ -113,10 +113,12 @@ export class BookService extends ResourceService<Book> {
 
     this.bookRepo.merge(data, rest);
     if (cover) data.cover = await this.putCover(data.id, cover);
+    else if (cover === null) data.cover = null;
 
     try {
       const result = await this.bookRepo.save(data);
-      if (cover && oldCover) await this.storage.delete(oldCover).catch();
+      if (cover !== undefined && oldCover)
+        await this.storage.delete(oldCover).catch();
       return result;
     } catch (e) {
       if (cover && data.cover) await this.storage.delete(data.cover).catch();

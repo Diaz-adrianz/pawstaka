@@ -1,6 +1,8 @@
 import 'reflect-metadata';
+import { NotFoundException } from '@nestjs/common';
 import {
   BookOutOfStockException,
+  LoanNotFoundException,
   BookStockConflictException,
   LoanAlreadyReturnedException,
   LoanDueDateException,
@@ -34,12 +36,16 @@ function setup() {
     create: jest.fn((_, v) => v),
     save: jest.fn(async (v) => v),
   };
-  const dataSource = { transaction: jest.fn(async (cb) => cb(manager)) };
+  const dataSource = { transaction: jest.fn((cb) => cb(manager)) };
   const service = new LoanService({} as any, dataSource as any);
   return { manager, dataSource, service };
 }
 
 describe('LoanService', () => {
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
   it('rejects borrow when stock is empty', async () => {
     const { manager, service } = setup();
     manager.findOne.mockResolvedValueOnce(book(1, 0));
@@ -207,10 +213,7 @@ describe('LoanService', () => {
       status: LoanStatus.ACTIVE,
     };
     const b = book(2, 1);
-    manager
-      .findOne
-      .mockResolvedValueOnce(loan)
-      .mockResolvedValueOnce(b);
+    manager.findOne.mockResolvedValueOnce(loan).mockResolvedValueOnce(b);
 
     const result = await service.returnLoan('l1');
 
@@ -238,9 +241,7 @@ describe('LoanService', () => {
     };
 
     const b = book(2, 1, null, 1000);
-    manager.findOne
-      .mockResolvedValueOnce(loan)
-      .mockResolvedValueOnce(b);
+    manager.findOne.mockResolvedValueOnce(loan).mockResolvedValueOnce(b);
 
     try {
       const result = await service.returnLoan('l2');
@@ -267,9 +268,7 @@ describe('LoanService', () => {
     };
 
     const b = book(2, 1, null, 1000);
-    manager.findOne
-      .mockResolvedValueOnce(loan)
-      .mockResolvedValueOnce(b);
+    manager.findOne.mockResolvedValueOnce(loan).mockResolvedValueOnce(b);
 
     try {
       const result = await service.returnLoan('l3');
@@ -295,9 +294,7 @@ describe('LoanService', () => {
     };
 
     const b = book(2, 1, null, 1000);
-    manager.findOne
-      .mockResolvedValueOnce(loan)
-      .mockResolvedValueOnce(b);
+    manager.findOne.mockResolvedValueOnce(loan).mockResolvedValueOnce(b);
 
     try {
       const result = await service.returnLoan('l4');
@@ -308,7 +305,190 @@ describe('LoanService', () => {
       jest.useRealTimers();
     }
   });
+
+  it('rejects borrow when the book does not exist', async () => {
+    const { manager, service } = setup();
+    manager.findOne.mockResolvedValueOnce(null);
+
+    await expect(
+      service.borrow(
+        { memberId: 'm1', bookId: 'missing', dueAt: futureDue() },
+        'staff-1',
+      ),
+    ).rejects.toMatchObject({
+      constructor: NotFoundException,
+      message: 'Book not found.',
+    });
+    expect(manager.save).not.toHaveBeenCalled();
+  });
+
+  it('rejects borrow when the member does not exist', async () => {
+    const { manager, service } = setup();
+    manager.findOne
+      .mockResolvedValueOnce(book(2, 2))
+      .mockResolvedValueOnce(null);
+
+    await expect(
+      service.borrow(
+        { memberId: 'missing', bookId: 'b1', dueAt: futureDue() },
+        'staff-1',
+      ),
+    ).rejects.toMatchObject({
+      constructor: NotFoundException,
+      message: 'Member not found.',
+    });
+    expect(manager.save).not.toHaveBeenCalled();
+  });
+
+  it('rejects a due date equal to now', async () => {
+    const { dataSource, service } = setup();
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date('2026-12-05T08:00:00.000Z'));
+
+    await expect(
+      service.borrow(
+        {
+          memberId: 'm1',
+          bookId: 'b1',
+          dueAt: '2026-12-05T08:00:00.000Z',
+        },
+        'staff-1',
+      ),
+    ).rejects.toBeInstanceOf(LoanDueDateException);
+    expect(dataSource.transaction).not.toHaveBeenCalled();
+  });
+
+  it('rounds a partial extra day up to a full day of cost', async () => {
+    const { manager, service } = setup();
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date('2026-12-01T00:00:00.000Z'));
+    manager.findOne
+      .mockResolvedValueOnce(book(2, 2, 100))
+      .mockResolvedValueOnce(member);
+
+    const loan = await service.borrow(
+      { memberId: 'm1', bookId: 'b1', dueAt: '2026-12-02T01:00:00.000Z' },
+      'staff-1',
+    );
+
+    expect(loan.cost).toBe(200);
+  });
+
+  it('charges zero when the book price is zero', async () => {
+    const { manager, service } = setup();
+    manager.findOne
+      .mockResolvedValueOnce(book(2, 2, 0))
+      .mockResolvedValueOnce(member);
+
+    const loan = await service.borrow(
+      { memberId: 'm1', bookId: 'b1', dueAt: futureDue() },
+      'staff-1',
+    );
+
+    expect(loan.cost).toBe(0);
+  });
+
+  it('rejects return when the loan does not exist', async () => {
+    const { manager, service } = setup();
+    manager.findOne.mockResolvedValueOnce(null);
+
+    await expect(service.returnLoan('missing')).rejects.toBeInstanceOf(
+      LoanNotFoundException,
+    );
+    expect(manager.save).not.toHaveBeenCalled();
+  });
+
+  it('rejects return when the book does not exist', async () => {
+    const { manager, service } = setup();
+    manager.findOne
+      .mockResolvedValueOnce({
+        id: 'l1',
+        bookId: 'missing',
+        returnedAt: null,
+        status: LoanStatus.ACTIVE,
+      })
+      .mockResolvedValueOnce(null);
+
+    await expect(service.returnLoan('l1')).rejects.toMatchObject({
+      constructor: NotFoundException,
+      message: 'Book not found.',
+    });
+    expect(manager.save).not.toHaveBeenCalled();
+  });
+
+  it('leaves the fine null when the book has no fine price', async () => {
+    const { manager, service } = setup();
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date('2026-12-03T03:00:00.000Z'));
+    manager.findOne
+      .mockResolvedValueOnce({
+        id: 'l5',
+        bookId: 'b1',
+        dueAt: new Date('2026-12-01T00:00:00.000Z'),
+        returnedAt: null,
+        status: LoanStatus.ACTIVE,
+      })
+      .mockResolvedValueOnce(book(2, 1, null, null));
+
+    const result = await service.returnLoan('l5');
+
+    expect(result.fineCharges).toBeNull();
+  });
+
+  it('counts a return just after midnight Jakarta as one late day', async () => {
+    const { manager, service } = setup();
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date('2026-12-02T17:30:00.000Z')); // 00:30 WIB, Dec 3
+    manager.findOne
+      .mockResolvedValueOnce({
+        id: 'l6',
+        bookId: 'b1',
+        dueAt: new Date('2026-12-02T00:00:00.000Z'),
+        returnedAt: null,
+        status: LoanStatus.ACTIVE,
+      })
+      .mockResolvedValueOnce(book(2, 1, null, 1000));
+
+    const result = await service.returnLoan('l6');
+
+    expect(result.fineCharges).toBe(1000);
+  });
+
+  it('counts a return before midnight Jakarta as on time', async () => {
+    const { manager, service } = setup();
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date('2026-12-02T16:59:00.000Z')); // 23:59 WIB, Dec 2
+    manager.findOne
+      .mockResolvedValueOnce({
+        id: 'l7',
+        bookId: 'b1',
+        dueAt: new Date('2026-12-02T00:00:00.000Z'),
+        returnedAt: null,
+        status: LoanStatus.ACTIVE,
+      })
+      .mockResolvedValueOnce(book(2, 1, null, 1000));
+
+    const result = await service.returnLoan('l7');
+
+    expect(result.fineCharges).toBe(0);
+  });
+
+  it('uses the due calendar date even when the due time is late in the day', async () => {
+    const { manager, service } = setup();
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date('2026-12-03T03:00:00.000Z'));
+    manager.findOne
+      .mockResolvedValueOnce({
+        id: 'l8',
+        bookId: 'b1',
+        dueAt: new Date('2026-12-02T23:00:00.000Z'),
+        returnedAt: null,
+        status: LoanStatus.ACTIVE,
+      })
+      .mockResolvedValueOnce(book(2, 1, null, 1000));
+
+    const result = await service.returnLoan('l8');
+
+    expect(result.fineCharges).toBe(1000);
+  });
 });
-
-
-
