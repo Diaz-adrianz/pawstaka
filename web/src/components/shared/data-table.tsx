@@ -244,6 +244,7 @@ function DataTable<TData>({
                 <Button
                   size={'icon-sm'}
                   variant={'outline'}
+                  aria-label="Previous page"
                   disabled={!table.getCanPreviousPage()}
                   onClick={() => table.previousPage()}
                 >
@@ -269,6 +270,7 @@ function DataTable<TData>({
                 <Button
                   size={'icon-sm'}
                   variant={'outline'}
+                  aria-label="Next page"
                   disabled={!table.getCanNextPage()}
                   onClick={() => table.nextPage()}
                 >

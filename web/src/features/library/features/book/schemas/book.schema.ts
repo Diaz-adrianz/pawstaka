@@ -9,7 +9,12 @@ export const BOOK_COVER_MIME_TYPES: MimeType[] = [
   'image/png',
 ];
 
-export const BOOK_COVER_MAX_SIZE = 3 * 1024 * 1024;
+/**
+ * Maximum cover upload size, in megabytes — matching use-upload's
+ * `maxSize` contract (`f.size > maxSize * 1024 * 1024`) and the toast it
+ * renders (`Max size ${maxSize} MB`).
+ */
+export const BOOK_COVER_MAX_SIZE = 3;
 
 const createBookSchema = y.object({
   title: y.string().trim().required('Title is required'),

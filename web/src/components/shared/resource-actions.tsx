@@ -71,7 +71,13 @@ function ResourceActions<K extends string>({
         return (
           <WithTooltip key={item.key} text={item.label}>
             {typeof item.handler === 'string' ? (
-              <Button size="icon" variant="ghost" className={className} asChild>
+              <Button
+                size="icon"
+                variant="ghost"
+                className={className}
+                aria-label={item.label}
+                asChild
+              >
                 <Link to={item.handler}>
                   <item.icon />
                 </Link>
@@ -81,6 +87,7 @@ function ResourceActions<K extends string>({
                 size="icon"
                 variant="ghost"
                 className={className}
+                aria-label={item.label}
                 onClick={item.handler}
               >
                 <item.icon />
@@ -92,7 +99,7 @@ function ResourceActions<K extends string>({
       {items.collapsed.length > 0 && (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button size={'icon'} variant={'ghost'}>
+            <Button size={'icon'} variant={'ghost'} aria-label="More actions">
               <CollapsedIcon />
             </Button>
           </DropdownMenuTrigger>

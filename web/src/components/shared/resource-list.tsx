@@ -57,6 +57,7 @@ function ResourceListPagination({
               <Button
                 size={'icon-sm'}
                 variant={'outline'}
+                aria-label="Previous page"
                 disabled={!onPrev}
                 onClick={() => onPrev?.()}
               >
@@ -70,6 +71,7 @@ function ResourceListPagination({
               <Button
                 size={'icon-sm'}
                 variant={'outline'}
+                aria-label="Next page"
                 disabled={!onNext}
                 onClick={() => onNext?.()}
               >

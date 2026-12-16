@@ -35,6 +35,7 @@ function SearchInput({
     <InputGroup {...props}>
       <InputGroupInput
         placeholder={placeholder}
+        aria-label="Search"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
         onKeyDown={(e) => e.key === 'Escape' && setSearch('')}
