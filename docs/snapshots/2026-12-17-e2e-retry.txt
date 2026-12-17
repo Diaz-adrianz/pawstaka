@@ -1,0 +1,55 @@
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./src/lib/seo/seo.config" without a file extension (vite.config.ts:6:55). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+E2E backend at http://localhost:5001 is alive (HTTP 404).
+
+Running 4 tests using 2 workers
+
+  ✓  2 [setup] › e2e/auth.setup.ts:16:1 › sign in as member via UI (1.3s)
+  ✓  1 [setup] › e2e/auth.setup.ts:21:1 › sign in as officer via UI (1.3s)
+  ✓  4 [officer] › e2e/officer-members.spec.ts:52:1 › OM-03 archive and restore move a member through trash (2.8s)
+  ✘  3 [officer] › e2e/officer-books.spec.ts:394:1 › OB-13 book detail dialog shows read-only metadata (30.3s)
+
+
+  1) [officer] › e2e/officer-books.spec.ts:394:1 › OB-13 book detail dialog shows read-only metadata 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('row', { name: 'e2e-1797483914025-ebibb Detail Book' }).getByRole('button', { name: 'View' })
+
+
+       at support/ui.ts:95
+
+      93 |     .getByRole('row', { name: rowName })
+      94 |     .getByRole('button', { name: action })
+    > 95 |     .click();
+         |      ^
+      96 | }
+      97 |
+      98 | /* ------------------------------------------------------------------ */
+        at rowAction (/Users/diaz/Dev/UIN/Pengembangan Aplikasi Web/uas/web/e2e/support/ui.ts:95:6)
+        at /Users/diaz/Dev/UIN/Pengembangan Aplikasi Web/uas/web/e2e/officer-books.spec.ts:407:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/officer-books-OB-13-book-d-60fd9-og-shows-read-only-metadata-officer/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/officer-books-OB-13-book-d-60fd9-og-shows-read-only-metadata-officer/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/officer-books-OB-13-book-d-60fd9-og-shows-read-only-metadata-officer/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/officer-books-OB-13-book-d-60fd9-og-shows-read-only-metadata-officer/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/officer-books-OB-13-book-d-60fd9-og-shows-read-only-metadata-officer/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [officer] › e2e/officer-books.spec.ts:394:1 › OB-13 book detail dialog shows read-only metadata 
+  3 passed (33.7s)

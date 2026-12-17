@@ -1,0 +1,25 @@
+
+> nestjs-typeorm-postgre-rest@0.0.1 test
+> jest --runInBand --coverage --collectCoverageFrom=modules/library/**/*.service.ts
+
+----------------------|---------|----------|---------|---------|-------------------
+File                  | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+----------------------|---------|----------|---------|---------|-------------------
+All files             |   96.35 |    86.36 |    82.6 |   96.66 |                   
+ book                 |   95.18 |    81.25 |   85.71 |    97.1 |                   
+  book.service.ts     |   95.18 |    81.25 |   85.71 |    97.1 | 48-55             
+ category             |   95.65 |    80.95 |   83.33 |      95 |                   
+  category.service.ts |   95.65 |    80.95 |   83.33 |      95 | 33-37             
+ loan                 |   96.82 |    93.33 |   71.42 |   96.29 |                   
+  loan.service.ts     |   96.82 |    93.33 |   71.42 |   96.29 | 125-148           
+ member               |   93.75 |       80 |      75 |    93.1 |                   
+  member.service.ts   |   93.75 |       80 |      75 |    93.1 | 30-34             
+ report               |     100 |    91.11 |     100 |     100 |                   
+  report.service.ts   |     100 |    91.11 |     100 |     100 | 24-28             
+----------------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 5 passed, 5 total
+Tests:       69 passed, 69 total
+Snapshots:   0 total
+Time:        1.433 s, estimated 2 s
+Ran all test suites.

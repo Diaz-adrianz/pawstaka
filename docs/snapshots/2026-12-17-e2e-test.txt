@@ -1,0 +1,146 @@
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./src/lib/seo/seo.config" without a file extension (vite.config.ts:6:55). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+E2E backend at http://localhost:5001 is alive (HTTP 404).
+
+Running 48 tests using 4 workers
+
+  ✓   1 [setup] › e2e/auth.setup.ts:16:1 › sign in as member via UI (1.7s)
+  ✓   2 [setup] › e2e/auth.setup.ts:21:1 › sign in as officer via UI (1.7s)
+  ✓   5 [public] › e2e/public.spec.ts:13:1 › PUB-01 home renders hero, book sections, and categories (2.4s)
+  ✓   4 [public] › e2e/public.spec.ts:57:1 › PUB-02 catalog lists seeded books with stock state and total (2.6s)
+  ✓   3 [public] › e2e/public.spec.ts:86:1 › PUB-04 catalog category filter shows only Fiction books (2.9s)
+  ✓   6 [public] › e2e/public.spec.ts:73:1 › PUB-03 catalog search narrows results and updates the count (3.1s)
+  ✓   9 [public] › e2e/public.spec.ts:163:1 › PUB-07 unknown route shows the not-found page (1.9s)
+  ✓   8 [public] › e2e/public.spec.ts:138:1 › PUB-06 book detail dialog shows metadata and closes (2.3s)
+  ✓  10 [member] › e2e/member-loans.spec.ts:21:1 › MEM-01 my loans requires sign-in and redirects back (1.5s)
+  ✓  12 [member] › e2e/member-loans.spec.ts:117:1 › MEM-04 my loans empty state for a user without loans (1.5s)
+  ✓  13 [member] › e2e/member-loans.spec.ts:131:1 › MEM-05 member sees no officer portal or loan actions (2.4s)
+  ✓   7 [public] › e2e/public.spec.ts:107:1 › PUB-05 catalog pagination moves forward and back (6.5s)
+  ✓  14 [officer] › e2e/officer-books.spec.ts:38:1 › OB-01 books list shows seeded books with price columns (1.2s)
+  ✓  15 [officer] › e2e/officer-books.spec.ts:60:1 › OB-02 create book with stock; available equals total (3.4s)
+[WebServer] 12:03:28 PM [vite] (client) [console.error] A component is changing an uncontrolled input to be controlled. This is likely caused by the value changing from undefined to a defined value, which should not happen. Decide between using a controlled or uncontrolled input element for the lifetime of the component. More info: https://react.dev/link/controlled-components
+  ✓  16 [officer] › e2e/officer-books.spec.ts:72:1 › OB-03 create book validation blocks invalid input (3.5s)
+  ✓  17 [officer] › e2e/officer-books.spec.ts:108:1 › OB-04 edit book updates the row (4.0s)
+[WebServer] 12:03:33 PM [vite] (client) [console.error] A component is changing an uncontrolled input to be controlled. This is likely caused by the value changing from undefined to a defined value, which should not happen. Decide between using a controlled or uncontrolled input element for the lifetime of the component. More info: https://react.dev/link/controlled-components
+[WebServer] 12:03:35 PM [vite] (client) [console.error] A component is changing an uncontrolled input to be controlled. This is likely caused by the value changing from undefined to a defined value, which should not happen. Decide between using a controlled or uncontrolled input element for the lifetime of the component. More info: https://react.dev/link/controlled-components
+  ✓  18 [officer] › e2e/officer-books.spec.ts:124:1 › OB-05 update stock raises availability by the same delta (8.2s)
+  ✓  19 [officer] › e2e/officer-books.spec.ts:139:1 › OB-06 update stock below borrowed copies is rejected (8.6s)
+  ✓  20 [officer] › e2e/officer-books.spec.ts:177:1 › OB-07 archive is blocked while a book has active loans (9.6s)
+  ✓  21 [officer] › e2e/officer-books.spec.ts:195:1 › OB-08 archive and restore move a book through trash (5.0s)
+  ✓  23 [officer] › e2e/officer-books.spec.ts:244:1 › OB-10 hard delete removes a book without loans (4.9s)
+  ✓  22 [officer] › e2e/officer-books.spec.ts:221:1 › OB-09 hard delete is blocked with loan history (7.8s)
+  ✓  11 [member] › e2e/member-loans.spec.ts:41:1 › MEM-02/03 my loans lists this member’s loans only (25.2s)
+  ✓  24 [officer] › e2e/officer-books.spec.ts:261:1 › OB-11 books search, category filter, sort, and pagination (6.7s)
+  ✓  27 [officer] › e2e/officer-categories.spec.ts:14:1 › OC-01 categories list and create (1.5s)
+  ✓  28 [officer] › e2e/officer-categories.spec.ts:32:1 › OC-02 category validation blocks an empty name (1.5s)
+  ✓  25 [officer] › e2e/officer-books.spec.ts:327:1 › OB-12 cover upload accepts valid images and rejects bad ones (6.0s)
+  ✓  29 [officer] › e2e/officer-categories.spec.ts:49:1 › OC-03 edit category updates the row (2.1s)
+  ✓  31 [officer] › e2e/officer-categories.spec.ts:90:1 › OC-05 archive and restore an empty category (4.3s)
+  ✓  30 [officer] › e2e/officer-categories.spec.ts:67:1 › OC-04 archive is blocked while the category has books (4.7s)
+  ✓  32 [officer] › e2e/officer-categories.spec.ts:112:1 › OC-06 hard delete is blocked by trashed books too (6.3s)
+  ✓  33 [officer] › e2e/officer-categories.spec.ts:148:1 › OC-07 hard delete removes an empty category (3.5s)
+  ✓  36 [officer] › e2e/officer-loans.spec.ts:59:1 › OL-02 borrow validation blocks missing and past inputs (2.3s)
+  ✓  37 [officer] › e2e/officer-loans.spec.ts:81:1 › OL-03 inactive members are not offered in the borrow dialog (4.3s)
+  ✓  35 [officer] › e2e/officer-loans.spec.ts:45:1 › OL-01 borrow flow records the loan and decrements stock (7.1s)
+  ✓  34 [officer] › e2e/officer-categories.spec.ts:166:1 › OC-08 categories search and pagination (10.5s)
+  ✓  38 [officer] › e2e/officer-loans.spec.ts:104:1 › OL-04 out-of-stock books are not offered in the borrow dialog (7.6s)
+  ✓  40 [officer] › e2e/officer-loans.spec.ts:148:1 › OL-07 loan tabs filter the arranged loan consistently (7.6s)
+  ✓  41 [officer] › e2e/officer-members.spec.ts:15:1 › OM-01 create member shows an active row (2.4s)
+  ✓  39 [officer] › e2e/officer-loans.spec.ts:119:1 › OL-05/06 return on time restores stock and hides the return action (9.9s)
+  ✓  42 [officer] › e2e/officer-members.spec.ts:26:1 › OM-02 edit member updates name, phone, and active state (2.6s)
+  ✘  26 [officer] › e2e/officer-books.spec.ts:394:1 › OB-13 book detail dialog shows read-only metadata (31.8s)
+  ✓  45 [officer] › e2e/officer-members.spec.ts:106:1 › OM-05 hard delete removes a member without loans (3.4s)
+  ✓  46 [officer] › e2e/officer-reports.spec.ts:47:1 › OL-08 reports dashboard renders summary and charts (1.3s)
+  ✓  44 [officer] › e2e/officer-members.spec.ts:76:1 › OM-04 hard delete is blocked while the member has loans (7.0s)
+  ✓  48 [officer] › e2e/officer-reports.spec.ts:62:1 › OL-09 report date range refetches the summary (6.1s)
+  ✓  47 [officer] › e2e/officer-members.spec.ts:124:1 › OM-06 members search and pagination (7.6s)
+  ✘  43 [officer] › e2e/officer-members.spec.ts:52:1 › OM-03 archive and restore move a member through trash (13.5s)
+
+
+  1) [officer] › e2e/officer-books.spec.ts:394:1 › OB-13 book detail dialog shows read-only metadata 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('row', { name: 'e2e-1797483825435-usv3y Detail Book' }).getByRole('button', { name: 'View' })
+
+
+       at support/ui.ts:95
+
+      93 |     .getByRole('row', { name: rowName })
+      94 |     .getByRole('button', { name: action })
+    > 95 |     .click();
+         |      ^
+      96 | }
+      97 |
+      98 | /* ------------------------------------------------------------------ */
+        at rowAction (/Users/diaz/Dev/UIN/Pengembangan Aplikasi Web/uas/web/e2e/support/ui.ts:95:6)
+        at /Users/diaz/Dev/UIN/Pengembangan Aplikasi Web/uas/web/e2e/officer-books.spec.ts:407:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/officer-books-OB-13-book-d-60fd9-og-shows-read-only-metadata-officer/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/officer-books-OB-13-book-d-60fd9-og-shows-read-only-metadata-officer/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/officer-books-OB-13-book-d-60fd9-og-shows-read-only-metadata-officer/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/officer-books-OB-13-book-d-60fd9-og-shows-read-only-metadata-officer/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/officer-books-OB-13-book-d-60fd9-og-shows-read-only-metadata-officer/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [officer] › e2e/officer-members.spec.ts:52:1 › OM-03 archive and restore move a member through trash 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('row', { name: 'e2e-1797483854485-lq01m Trash Member' })
+    Expected: 0
+    Received: 1
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('row', { name: 'e2e-1797483854485-lq01m Trash Member' }) with timeout 10000ms
+      - waiting for getByRole('row', { name: 'e2e-1797483854485-lq01m Trash Member' })
+        24 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      61 |   await confirmYes(page, 'Remove member?');
+      62 |   await expectToast(page, 'Member removed');
+    > 63 |   await expect(page.getByRole('row', { name })).toHaveCount(0);
+         |                                                 ^
+      64 |
+      65 |   await page.getByRole('tab', { name: 'Trash' }).click();
+      66 |   await searchList(page, name);
+        at /Users/diaz/Dev/UIN/Pengembangan Aplikasi Web/uas/web/e2e/officer-members.spec.ts:63:49
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/officer-members-OM-03-arch-a80f2-move-a-member-through-trash-officer/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/officer-members-OM-03-arch-a80f2-move-a-member-through-trash-officer/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/officer-members-OM-03-arch-a80f2-move-a-member-through-trash-officer/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/officer-members-OM-03-arch-a80f2-move-a-member-through-trash-officer/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/officer-members-OM-03-arch-a80f2-move-a-member-through-trash-officer/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [officer] › e2e/officer-books.spec.ts:394:1 › OB-13 book detail dialog shows read-only metadata 
+    [officer] › e2e/officer-members.spec.ts:52:1 › OM-03 archive and restore move a member through trash 
+  46 passed (1.3m)

@@ -1,0 +1,10 @@
+
+> nestjs-typeorm-postgre-rest@0.0.1 test
+> jest --runInBand
+
+
+Test Suites: 5 passed, 5 total
+Tests:       69 passed, 69 total
+Snapshots:   0 total
+Time:        1.35 s
+Ran all test suites.
